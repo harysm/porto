@@ -1,0 +1,46 @@
+# MEMORY.md — Project State & Context
+
+## 1. Project Overview
+- **Project Name:** M Harys Rusty Wibawa — Cinematic Developer Portfolio
+- **Owner / Identity:** M Harys Rusty Wibawa (MH)
+- **Role:** Frontend Developer
+- **Tagline:** "BUILDING DIGITAL EXPERIENCES"
+- **Primary Goal:** Immersive, dark, cinematic, interactive portfolio website with scroll-driven animations.
+- **Tech Stack:**
+  - Next.js 15 (App Router) + TypeScript
+  - Styling: Vanilla CSS (CSS Modules) — NO TailwindCSS
+  - Animation: GSAP + ScrollTrigger — NO Framer Motion
+  - Smooth Scroll: Lenis
+  - Typography: Google Fonts ('Outfit' for display/headings, 'Inter' for body)
+
+---
+
+## 2. Architecture Decisions & Constraints
+- **Color System:** Dark palette only (#050505, #0A0A0A, #101010, #161616, #1C1C1C, #242424). No bright neon gradients.
+- **Animation Engine:** Single animation engine (GSAP + ScrollTrigger + Lenis).
+- **Performance:** Hardware-accelerated GPU transforms (`transform`, `opacity`).
+- **Accessibility:** Full `prefers-reduced-motion` compliance.
+
+---
+
+## 3. Work Breakdown Structure (WBS) & Status
+- [x] **Fase 1: Project Setup + Design System + Layout Shell** *(COMPLETED)*
+  - [x] Git initialization
+  - [x] Next.js 15+ & TypeScript initialization
+  - [x] Design tokens (globals.css) & typography setup ('Outfit' & 'Inter')
+  - [x] Smooth scroll (Lenis + GSAP ScrollTrigger sync)
+  - [x] Typed data files (projects, skills, experience)
+  - [x] Placeholder layout shell with 8 sections
+  - [x] Production build validation passed with 0 errors
+- [ ] **Fase 2: Navigation + Loading Screen + Hero Section**
+- [ ] **Fase 3: About Section (Editorial Layout)**
+- [ ] **Fase 4: Selected Work (Horizontal Scroll Gallery)**
+- [ ] **Fase 5: Skills Grid + Experience Timeline**
+- [ ] **Fase 6: Visual Statement + Contact + Cinematic Footer**
+- [ ] **Fase 7: Custom Cursor + Micro-interactions + Polish**
+- [ ] **Fase 8: Responsive + Performance + Final QA**
+
+---
+
+## 4. Technical Debt & Known Limitations
+- Initial setup running. Dummy data used for projects, to be replaced by user later.
