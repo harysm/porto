@@ -1,0 +1,59 @@
+.statementSection {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 48px;
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+  user-select: none;
+}
+
+.radialGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw;
+  height: 80vw;
+  max-width: 1000px;
+  max-height: 1000px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.contentContainer {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.statementText {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  transform: scale(0.85);
+  opacity: 0.2;
+  will-change: transform, opacity;
+}
+
+.highlightWord {
+  color: var(--text-primary);
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .statementSection {
+    padding: 0 24px;
+    min-height: 80vh;
+  }
+}

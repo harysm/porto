@@ -55,7 +55,11 @@
   - [x] Alternating left/right node entrance with back-easing connector dots & active glow
   - [x] Mobile responsive alignment (spine shifts to 20px margin, cards right-aligned)
   - [x] Production build validation passed with 0 errors
-- [ ] **Fase 6: Visual Statement + Contact + Cinematic Footer**
+- [x] **Fase 6: Visual Statement + Contact + Cinematic Footer** *(COMPLETED)*
+  - [x] Fullscreen dramatic statement ("BUILDING DIGITAL EXPERIENCES THAT MATTER.") with scrub-driven text scaling & radial glow parallax
+  - [x] Editorial 2-column Contact section with staggered headline entrance, email, and social links
+  - [x] Atmospheric cinematic footer with dark theme shift (#030303), subtle ending statement ("THANKS FOR SCROLLING."), and copyright bar
+  - [x] Production build validation passed with 0 errors
 - [ ] **Fase 7: Custom Cursor + Micro-interactions + Polish**
 - [ ] **Fase 8: Responsive + Performance + Final QA**
 
