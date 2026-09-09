@@ -30,12 +30,32 @@
 .label {
   font-family: var(--font-body);
   font-size: var(--fs-label);
-  letter-spacing: 0.25em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--text-ghost);
   margin-bottom: var(--space-4);
   opacity: 0;
   transform: translateY(20px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.labelName {
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.labelSeparator {
+  color: var(--border-medium);
+  user-select: none;
+}
+
+.labelRole {
+  color: var(--text-ghost);
+  letter-spacing: 0.22em;
 }
 
 .headline {

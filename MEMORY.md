@@ -104,6 +104,11 @@
   - [x] Seluruh 14 commit history di-rewrite bersih (author & committer) ke `harysm <haryswibawa06@gmail.com>`
   - [x] Git reflog & original refs di-prune dan garbage collected, jejak author lama terhapus total
   - [x] Remote repository tetap 100% lokal (belum ada remote GitHub yang terhubung)
+- [x] **Feature: Hero Eyebrow Identity Integration (Opsi A)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.1-before-hero-name`
+  - [x] Eyebrow label Hero diperbarui menjadi struktur editorial elegan: `M HARYS RUSTY WIBAWA — FRONTEND DEVELOPER`
+  - [x] Hierarki tipografi diperjelas: nama dengan warna `var(--text-secondary)`, separator `var(--border-medium)`, dan role `var(--text-ghost)`
+  - [x] Verified via browser subagent: `hero_eyebrow_label_1788943201009.png` (0 error, alignment rapi)
 
 ---
 

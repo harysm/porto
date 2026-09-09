@@ -167,7 +167,9 @@ export default function Hero({ isReady }: HeroProps) {
       <div className={styles.heroContent}>
         <div className={styles.leftCol}>
           <p ref={labelRef} className={styles.label}>
-            Frontend Developer
+            <span className={styles.labelName}>M Harys Rusty Wibawa</span>
+            <span className={styles.labelSeparator}>—</span>
+            <span className={styles.labelRole}>Frontend Developer</span>
           </p>
 
           <h1 ref={headlineRef} className={styles.headline}>
