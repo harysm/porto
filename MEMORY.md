@@ -83,6 +83,12 @@
   - [x] Floating ambient micro-pixels (2px-3px particles melayang halus dan berdenyut)
   - [x] GSAP ScrollTrigger parallax pada grid layer saat digulir
   - [x] Verified via browser subagent visual QA: `pixel_grid_hero_qa_1788939849724.webp` (0 console error)
+- [x] **Feature: Multi-Section Digital Background Harmony** *(COMPLETED)*
+  - [x] Refactor `PixelGrid` dengan props (`variant`, `showSpotlight`, `showParticles`, `particleCount`)
+  - [x] Terpasang di **Skills Section**: grid arsitektural 40px halus membingkai tabel teknologi
+  - [x] Terpasang di **Statement Section**: grid kosmik digital 32px + 24 floating ambient micro-pixels membungkus teks klimaks
+  - [x] Terpasang di **Contact Section**: backdrop tekstur digital halus membingkai headline & tombol CTA
+  - [x] Verified via browser subagent visual QA: `pixel_grid_multisection_qa_1788940120131.webp` (0 console error)
 
 ---
 

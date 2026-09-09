@@ -5,6 +5,7 @@ import Navigation from '@/components/Navigation/Navigation';
 import LoadingScreen from '@/components/LoadingScreen/LoadingScreen';
 import Cursor from '@/components/Cursor/Cursor';
 import ScrollProgress from '@/components/ScrollProgress/ScrollProgress';
+import CinematicAtmosphere from '@/components/CinematicAtmosphere/CinematicAtmosphere';
 import Hero from '@/sections/Hero/Hero';
 import About from '@/sections/About/About';
 import SelectedWork from '@/sections/SelectedWork/SelectedWork';
@@ -20,6 +21,7 @@ export default function Home() {
 
   return (
     <>
+      <CinematicAtmosphere />
       <Cursor />
       <ScrollProgress />
       <LoadingScreen onComplete={() => setIsLoaded(true)} />
