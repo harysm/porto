@@ -157,13 +157,21 @@
     - Syntax highlighting monokrom & silver-blue: memuat metadata identitas Harys (origin robotik Arduino, fondasi RPL, fokus craft UI/UX & AI, obsesi *Web as Living Art*).
     - Terminal footer status bar: `🟢 AVAILABLE FOR WORK` dan `MEDAN, ID`.
   - [x] Terhubung langsung dengan GSAP entrance staggered reveal & scroll parallax scrub tanpa breaking change.
-  - [x] Verified via browser subagent: `about_section_manifest_1788949065748.png` (0 error)
+  - [x] **Feature: About Manifest Card Rescaling & Layout Re-balancing** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.10-before-about-manifest-rescale`
+  - [x] Masalah "terlalu mepet ke kiri dan terasa kecil" diperbaiki secara arsitektural:
+    - Kontainer About dipadatkan dari `max-width: 1400px` ke `max-width: 1260px` terpusat, menggeser seluruh kolom kiri lebih ke tengah layar (margin kiri bertambah ~70px, tidak lagi mepet tepi layar).
+    - Lebar kartu manifest dinaikkan dari `380px` menjadi `460px` (+21% lebih lebar & kokoh).
+    - Grid layout disetel presisi ke `grid-template-columns: 460px 1fr` dengan gap `clamp(48px, 5vw, 76px)` sehingga tidak ada lagi ruang hampa di antara kartu dan teks kanan.
+    - Skala internal tipografi dinaikkan: font kode menjadi `0.82rem` dengan line-height `1.82` dan padding diperluas ke `22px 22px`.
+  - [x] Verified via browser subagent: `about_section_centered_1788949265182.png` (0 error)
 
 ---
 
 ## 4. Technical Debt & Known Limitations
 - Initial setup running. Dummy data used for projects, to be replaced by user later.
 - Form saat ini menggunakan protokol `mailto:` langsung ke `haryswork06@gmail.com`. Dapat di-upgrade ke headless email API (Web3Forms/Formspree/Resend) untuk pengiriman background tanpa membuka email client.
+
 
 
 

@@ -47,11 +47,11 @@
 
 .container {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1260px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 80px;
+  grid-template-columns: 460px 1fr;
+  gap: clamp(48px, 5vw, 76px);
   align-items: flex-start;
 }
 
@@ -60,6 +60,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
   position: sticky;
   top: 140px;
 }
@@ -87,8 +88,8 @@
 .manifestCard {
   margin-top: var(--space-8);
   width: 100%;
-  max-width: 380px;
-  border-radius: 10px;
+  max-width: 460px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background: #080808;
@@ -106,7 +107,7 @@
 }
 
 .terminalHeader {
-  padding: 11px 16px;
+  padding: 13px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -133,8 +134,8 @@
 .manifestCard:hover .controlDot:nth-child(3) { background: #27c93f; }
 
 .terminalTitle {
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   color: var(--text-dim);
   font-weight: 500;
 }
@@ -142,15 +143,15 @@
 .terminalStatus {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.6rem;
+  gap: 7px;
+  font-size: 0.65rem;
   letter-spacing: 0.15em;
   color: var(--text-ghost);
 }
 
 .statusPing {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #00ff66;
   box-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
@@ -159,9 +160,9 @@
 
 .codeBody {
   display: flex;
-  padding: 16px 16px;
-  font-size: 0.72rem;
-  line-height: 1.75;
+  padding: 22px 22px;
+  font-size: 0.82rem;
+  line-height: 1.82;
   background: #050505;
   overflow-x: auto;
 }
@@ -170,12 +171,12 @@
   display: flex;
   flex-direction: column;
   user-select: none;
-  padding-right: 14px;
-  margin-right: 12px;
+  padding-right: 18px;
+  margin-right: 18px;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
-  color: #333333;
+  color: #383838;
   text-align: right;
-  font-size: 0.68rem;
+  font-size: 0.76rem;
 }
 
 .codeContent {
@@ -206,13 +207,13 @@
 }
 
 .terminalFooter {
-  padding: 11px 16px;
+  padding: 13px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--border-subtle);
   background: #090909;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   letter-spacing: 0.14em;
   color: var(--text-dim);
 }
@@ -337,19 +338,20 @@
 
   .container {
     grid-template-columns: 1fr;
-    gap: var(--space-8);
+    gap: var(--space-10);
   }
 
   .leftCol {
     position: static;
+    max-width: 520px;
   }
 
   .verticalLine {
     display: none;
   }
 
-  .imageCard {
-    max-width: 280px;
+  .manifestCard {
+    max-width: 100%;
     margin-top: var(--space-6);
   }
 }
@@ -359,8 +361,13 @@
     padding: 80px 20px;
   }
 
-  .imageCard {
+  .manifestCard {
     max-width: 100%;
+  }
+
+  .codeBody {
+    padding: 16px 14px;
+    font-size: 0.74rem;
   }
 
   .metaGrid {
