@@ -125,11 +125,31 @@ button {
   color: var(--bg-primary);
 }
 
-/* Desktop Cursor Handling */
-@media (min-width: 1025px) and (pointer: fine) {
-  body, a, button, [role="button"], input, textarea {
-    cursor: none !important;
-  }
+/* Focus Visible Accessibility */
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7) !important;
+  outline-offset: 4px !important;
+}
+
+/* Skip Navigation Link for Accessibility */
+.skipLink {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  padding: 12px 24px;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  z-index: 10000;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out);
+  border-radius: 4px;
+}
+
+.skipLink:focus {
+  transform: translateY(0);
 }
 
 /* Accessibility: Reduced Motion */

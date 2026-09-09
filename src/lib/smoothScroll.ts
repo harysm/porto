@@ -39,7 +39,20 @@ export function initSmoothScroll(): () => void {
   gsap.ticker.add(tickerCallback);
   gsap.ticker.lagSmoothing(0);
 
+  // Debounced window resize handler to keep ScrollTrigger positions accurate
+  let resizeTimeout: ReturnType<typeof setTimeout>;
+  const handleResize = () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 200);
+  };
+
+  window.addEventListener('resize', handleResize);
+
   return () => {
+    window.removeEventListener('resize', handleResize);
+    clearTimeout(resizeTimeout);
     gsap.ticker.remove(tickerCallback);
     lenis.destroy();
     lenisInstance = null;

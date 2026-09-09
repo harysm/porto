@@ -45,6 +45,9 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${inter.variable} ${outfit.variable}`}>
       <body>
+        <a href="#main-content" className="skipLink">
+          Lewati ke konten utama
+        </a>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

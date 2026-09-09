@@ -22,7 +22,7 @@ export default function Home() {
       <Cursor />
       <LoadingScreen onComplete={() => setIsLoaded(true)} />
       <Navigation />
-      <main className={styles.main}>
+      <main id="main-content" className={styles.main}>
         <Hero isReady={isLoaded} />
         <About />
         <SelectedWork />

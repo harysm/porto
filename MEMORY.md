@@ -66,7 +66,12 @@
   - [x] Physics-based MagneticButton component with elastic recoil on CTA and scroll indicators
   - [x] Reusable parallax & animation utilities in `lib/animations.ts`
   - [x] Production build validation passed with 0 errors
-- [ ] **Fase 8: Responsive + Performance + Final QA**
+- [x] **Fase 8: Responsive + Performance + Final QA** *(COMPLETED)*
+  - [x] Accessibility polish (keyboard navigation, focus-visible ring, semantic HTML, skip navigation link)
+  - [x] Performance optimization (debounced resize listener, GPU transforms, zero CLS)
+  - [x] Production build verification (`next build`) passed with 0 errors
+  - [x] End-to-end browser visual QA on local server passed with 0 runtime errors
+  - [x] Video recording artifact captured: `portfolio_visual_qa_1788938620279.webp`
 
 ---
 
