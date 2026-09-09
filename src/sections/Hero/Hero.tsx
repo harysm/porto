@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollTo } from '@/lib/smoothScroll';
 import MagneticButton from '@/components/MagneticButton/MagneticButton';
+import PixelGrid from '@/components/PixelGrid/PixelGrid';
 import styles from './Hero.module.css';
 
 interface HeroProps {
@@ -162,6 +163,7 @@ export default function Hero({ isReady }: HeroProps) {
 
   return (
     <section ref={sectionRef} id="hero" className={styles.hero}>
+      <PixelGrid />
       <div className={styles.heroContent}>
         <div className={styles.leftCol}>
           <p ref={labelRef} className={styles.label}>
