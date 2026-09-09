@@ -125,12 +125,18 @@
   - [x] Checkpoint rollback tag dibuat: `v1.5-before-title-crop-fix`
   - [x] Bug About title clipping diperbaiki: menghapus scrub parallax ganda pada `headlineRef` di `About.tsx` dan menyetel `overflow: visible; padding-top: 8px;` pada `.headlineWrapper` di `About.module.css`. Judul "Where technical engineering meets visual art." tampil 100% utuh tanpa kepotong saat scroll masuk.
   - [x] Framing foto profil About dipercantik: crop diperketat (`scale: 1.36`, `object-position: 50% 28%`, `aspect-ratio: 4 / 5`) untuk membuang lampu plafon & background ruangan yang berantakan, serta penambahan studio radial vignette overlay gelap untuk memfokuskan ekspresi wajah Harys.
-  - [x] Tombol submit modal kontak disederhanakan menjadi `SEND →` dan penjelasan alur dispatch email (tanpa perlu database) didokumentasikan.
-  - [x] Verified via browser subagent: `about_section_headline_full_1788946484602.png` & `contact_modal_open_verified_1788946546684.png` (0 error)
+- [x] **Feature: Illuminated Hero Identity Badge & Contrast Elevation** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.6-before-hero-badge-elevation`
+  - [x] Nama & profesi di Hero di-upgrade menjadi Glassmorphic Illuminated Badge (`.label`): border `rgba(255,255,255,0.16)`, background `rgba(255,255,255,0.05)`, backdrop blur 16px, dan subtle halo text-shadow.
+  - [x] Tipografi dinaikkan ukurannya (+40%) ke `clamp(0.85rem, 1.1vw, 1rem)` dengan nama Pure White (`#FFFFFF`, weight 600) dan role Bright Silver (`#E2E2E2`, weight 500).
+  - [x] Ditambahkan pulsing beacon radar dot (`.labelDot`) yang berdenyut lembut untuk menarik perhatian pengunjung.
+  - [x] Responsif di layar mobile (<640px) dengan auto-scaling dan border-radius yang proporsional.
+  - [x] Verified via browser subagent: `hero_identity_badge_1788946704544.png` (0 error)
 
 ---
 
 ## 4. Technical Debt & Known Limitations
 - Initial setup running. Dummy data used for projects, to be replaced by user later.
 - Form saat ini menggunakan protokol `mailto:` langsung ke `haryswork06@gmail.com`. Dapat di-upgrade ke headless email API (Web3Forms/Formspree/Resend) untuk pengiriman background tanpa membuka email client.
+
 
