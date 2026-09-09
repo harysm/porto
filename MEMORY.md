@@ -174,6 +174,15 @@
     - Responsif mobile: Ukuran font disesuaikan ke `0.95rem` dan `0.88rem` agar tetap proporsional dan tidak terpotong di layar kecil.
   - [x] Build Next.js 15+ lulus 100% dengan 0 TypeScript/CSS error.
   - [x] Verified via browser subagent: `hero_name_profession_brightened_1788949624848.png` (0 console error)
+- [x] **Feature: Custom High-Resolution Vector Favicon "MH." (Option 1)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.12-before-favicon-update`
+  - [x] Favicon default Next.js digantikan dengan ikon geometris vektor resolusi tinggi "MH." (Opsi 1):
+    - Latar belakang squircle hitam pekat (`#141414` gradient ke `#050505`) ber-radius lengkung 14px dengan hairline border presisi `#2D2D2D` (terbaca kontras sempurna baik di tab browser dark maupun light mode).
+    - Karakter glif "M" dan "H" solid polygon geometris putih murni (`#FFFFFF`) dengan dot aksen (`.`) di sisi kanan bawah, selaras dengan logo teks di navbar dan loading screen.
+    - Dibuat dalam dua target: `src/app/icon.svg` (standar native Next.js 15 App Router static route) dan `public/favicon.svg` (standar fallback root cross-browser).
+    - Didaftarkan ke `icons` metadata di `src/app/layout.tsx` (`icon` & `apple-touch-icon`).
+  - [x] Validasi build Next.js 15 lulus 100% (rute `/icon.svg` ter-prerender otomatis sebagai static content).
+  - [x] Visual QA browser subagent: `/icon.svg` dan `/favicon.svg` merespons HTTP 200 dengan tampilan tajam di retina screen.
 
 ---
 

@@ -26,6 +26,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'MH — Frontend Developer',
   description: 'M Harys Rusty Wibawa — Frontend Developer building cinematic, immersive digital experiences.',
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+  },
   openGraph: {
     title: 'MH — Frontend Developer',
     description: 'M Harys Rusty Wibawa — Frontend Developer building digital experiences.',
