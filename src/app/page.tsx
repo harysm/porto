@@ -1,8 +1,15 @@
+'use client';
+
+import { useState } from 'react';
+import Navigation from '@/components/Navigation/Navigation';
+import LoadingScreen from '@/components/LoadingScreen/LoadingScreen';
+import Hero from '@/sections/Hero/Hero';
 import styles from './page.module.css';
 
 export default function Home() {
-  const sections = [
-    { id: 'hero', label: '01 / INTRO', title: 'HERO' },
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const remainingSections = [
     { id: 'about', label: '02 / STORY', title: 'ABOUT' },
     { id: 'work', label: '03 / GALLERY', title: 'SELECTED WORK' },
     { id: 'skills', label: '04 / STACK', title: 'SKILLS & TECHNOLOGIES' },
@@ -13,13 +20,19 @@ export default function Home() {
   ];
 
   return (
-    <main className={styles.main}>
-      {sections.map((section) => (
-        <section key={section.id} id={section.id} className={styles.placeholderSection}>
-          <span className={styles.sectionLabel}>{section.label}</span>
-          <h2 className={styles.sectionTitle}>{section.title}</h2>
-        </section>
-      ))}
-    </main>
+    <>
+      <LoadingScreen onComplete={() => setIsLoaded(true)} />
+      <Navigation />
+      <main className={styles.main}>
+        <Hero isReady={isLoaded} />
+
+        {remainingSections.map((section) => (
+          <section key={section.id} id={section.id} className={styles.placeholderSection}>
+            <span className={styles.sectionLabel}>{section.label}</span>
+            <h2 className={styles.sectionTitle}>{section.title}</h2>
+          </section>
+        ))}
+      </main>
+    </>
   );
 }

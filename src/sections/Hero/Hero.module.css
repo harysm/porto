@@ -1,0 +1,161 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 48px 120px 48px;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+.heroContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.leftCol {
+  flex: 0 0 65%;
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-ghost);
+  margin-bottom: var(--space-4);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.95;
+  margin-bottom: var(--space-8);
+}
+
+.headlineLineWrapper {
+  overflow: hidden;
+  display: block;
+}
+
+.headlineLine {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(100%);
+  will-change: transform, opacity;
+}
+
+.subText {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.rightCol {
+  flex: 0 0 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.verticalLine {
+  width: 1px;
+  height: 30vh;
+  background-color: var(--border-medium);
+  transform-origin: top;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.yearText {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  letter-spacing: 0.15em;
+  color: var(--text-ghost);
+  opacity: 0;
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.scrollDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-ghost);
+  animation: bounce 2s infinite ease-in-out;
+}
+
+.scrollText {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-ghost);
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    padding: 0 32px 96px 32px;
+  }
+
+  .leftCol {
+    flex: 0 0 100%;
+  }
+
+  .rightCol {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 0 20px 80px 20px;
+  }
+
+  .scrollIndicator {
+    bottom: 24px;
+  }
+}
