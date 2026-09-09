@@ -43,7 +43,12 @@
   - [x] Multi-layer subtle scroll parallax (headline lag vs metadata lead)
   - [x] Responsive adaptation for tablet and mobile
   - [x] Production build validation passed with 0 errors
-- [ ] **Fase 4: Selected Work (Horizontal Scroll Gallery)**
+- [x] **Fase 4: Selected Work (Horizontal Scroll Gallery)** *(COMPLETED)*
+  - [x] Pinned horizontal gallery for desktop using GSAP ScrollTrigger (pin, scrub: 1, dynamic width calculation)
+  - [x] Container animation on project cards (scale & opacity transition as cards enter/exit center viewport)
+  - [x] Project card hover effects (visual scale 1.04, title translateY, arrow slide)
+  - [x] Seamless responsive fallback (mobile vertical stack with scroll-triggered fade in)
+  - [x] Production build validation passed with 0 errors
 - [ ] **Fase 5: Skills Grid + Experience Timeline**
 - [ ] **Fase 6: Visual Statement + Contact + Cinematic Footer**
 - [ ] **Fase 7: Custom Cursor + Micro-interactions + Polish**

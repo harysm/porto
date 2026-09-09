@@ -5,13 +5,13 @@ import Navigation from '@/components/Navigation/Navigation';
 import LoadingScreen from '@/components/LoadingScreen/LoadingScreen';
 import Hero from '@/sections/Hero/Hero';
 import About from '@/sections/About/About';
+import SelectedWork from '@/sections/SelectedWork/SelectedWork';
 import styles from './page.module.css';
 
 export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const remainingSections = [
-    { id: 'work', label: '03 / GALLERY', title: 'SELECTED WORK' },
     { id: 'skills', label: '04 / STACK', title: 'SKILLS & TECHNOLOGIES' },
     { id: 'experience', label: '05 / JOURNEY', title: 'EXPERIENCE' },
     { id: 'statement', label: '06 / MANIFESTO', title: 'VISUAL STATEMENT' },
@@ -26,6 +26,7 @@ export default function Home() {
       <main className={styles.main}>
         <Hero isReady={isLoaded} />
         <About />
+        <SelectedWork />
 
         {remainingSections.map((section) => (
           <section key={section.id} id={section.id} className={styles.placeholderSection}>
