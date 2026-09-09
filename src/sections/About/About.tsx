@@ -194,18 +194,20 @@ export default function About() {
         <div className={styles.rightCol}>
           <div className={styles.headlineWrapper}>
             <h2 ref={headlineRef} className={styles.headline}>
-              I craft digital experiences that feel alive.
+              Where technical engineering meets visual art.
             </h2>
           </div>
 
           <div className={styles.bodyWrapper}>
             <p ref={p1Ref} className={styles.bodyParagraph}>
-              I&apos;m a Frontend Developer based in Indonesia. I focus on building interactive,
-              performant web experiences with modern technologies.
+              I&apos;m a Frontend Developer and UI/UX designer based in Indonesia, with a solid foundation
+              in Software Engineering (RPL). Driven by a fascination with technology and systems, I treat
+              the web as an open canvas to transform imaginative ideas into high-performance digital reality.
             </p>
             <p ref={p2Ref} className={styles.bodyParagraph}>
-              With a background in React, Next.js, and creative development, I bring ideas to life
-              through clean code, robust architectures, and thoughtful motion design.
+              To me, digital products are far more than functional utilities—they are interactive works
+              of art. Whether shaping intuitive user journeys or writing clean, modular code, my mission is
+              to craft experiences that users don&apos;t just navigate, but genuinely enjoy exploring.
             </p>
           </div>
 
@@ -213,15 +215,15 @@ export default function About() {
           <div ref={metaGridRef} className={styles.metaGrid}>
             <div className={styles.metaItem}>
               <span className={styles.metaLabel}>Focus</span>
-              <span className={styles.metaValue}>Interactive Web Dev</span>
+              <span className={styles.metaValue}>Frontend &amp; UI/UX</span>
+            </div>
+            <div className={styles.metaItem}>
+              <span className={styles.metaLabel}>Background</span>
+              <span className={styles.metaValue}>Software Eng. (RPL)</span>
             </div>
             <div className={styles.metaItem}>
               <span className={styles.metaLabel}>Location</span>
               <span className={styles.metaValue}>Indonesia</span>
-            </div>
-            <div className={styles.metaItem}>
-              <span className={styles.metaLabel}>Experience</span>
-              <span className={styles.metaValue}>3+ Years</span>
             </div>
             <div className={styles.metaItem}>
               <span className={styles.metaLabel}>Availability</span>

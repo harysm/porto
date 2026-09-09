@@ -1,13 +1,15 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import MagneticButton from '@/components/MagneticButton/MagneticButton';
 import PixelGrid from '@/components/PixelGrid/PixelGrid';
+import ContactModal from '@/components/ContactModal/ContactModal';
 import styles from './Contact.module.css';
 
 export default function Contact() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
@@ -153,13 +155,19 @@ export default function Contact() {
 
           <div className={styles.ctaWrapper}>
             <MagneticButton>
-              <a href="mailto:haryswork06@gmail.com" className={styles.ctaButton}>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className={styles.ctaButton}
+              >
                 GET IN TOUCH →
-              </a>
+              </button>
             </MagneticButton>
           </div>
         </div>
       </div>
+
+      <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </section>
   );
 }

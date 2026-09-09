@@ -121,6 +121,11 @@
   - [x] Foto profil user diintegrasikan ke kolom kiri About sebagai editorial portrait card monokrom B&W kontras tinggi dengan live status badge `🟢 AVAILABLE FOR WORK`
   - [x] Statement section dilengkapi animasi scroll-driven word fill reveal (kata menyala berurutan saat scroll, `EXPERIENCES` memancarkan silver glow)
   - [x] Verified via browser subagent: `about_portrait_card_1788945307356.png`, `statement_word_fill_1788945347836.png`, `footer_ending_statement_1788945360379.png`
+- [x] **Feature: Cinematic Contact Modal & About Bio Narrative** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.4-before-contact-modal`
+  - [x] Section About diperbarui dengan narasi Opsi 1 ("Where technical engineering meets visual art.", esensi RPL + web as interactive art) & penyesuaian metadata grid
+  - [x] Komponen `ContactModal` dark-glassmorphism terpasang pada tombol "GET IN TOUCH →" lengkap dengan backdrop blur 20px, input nama/email/pesan, direct submit, quick copy email, keyboard ESC listener, dan body scroll lock
+  - [x] Verified via browser subagent: `about_section_verification_1788945875111.png` & `contact_modal_open_1788945929728.png` (0 error)
 
 ---
 
