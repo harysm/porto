@@ -20,20 +20,24 @@ export default function Statement() {
 
     if (prefersReducedMotion) {
       gsap.set(textRef.current, { scale: 1, opacity: 1 });
+      if (textRef.current) {
+        gsap.set(textRef.current.querySelectorAll(`.${styles.word}`), {
+          color: '#FFFFFF',
+          y: 0,
+        });
+      }
       return;
     }
 
     const ctx = gsap.context(() => {
-      // 1. Scrub-driven scaling and opacity on statement
+      // 1. Scrub-driven scaling on statement container
       gsap.fromTo(
         textRef.current,
         {
-          scale: 0.82,
-          opacity: 0.15,
+          scale: 0.9,
         },
         {
           scale: 1,
-          opacity: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -44,7 +48,49 @@ export default function Statement() {
         }
       );
 
-      // 2. Parallax on radial glow
+      // 2. Sequential Word Fill Reveal
+      const words = textRef.current?.querySelectorAll(`.${styles.word}`);
+      if (words && words.length > 0) {
+        gsap.fromTo(
+          words,
+          {
+            color: 'rgba(255, 255, 255, 0.18)',
+            y: 10,
+          },
+          {
+            color: '#FFFFFF',
+            y: 0,
+            stagger: 0.2,
+            ease: 'power1.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 75%',
+              end: 'center 45%',
+              scrub: 0.8,
+            },
+          }
+        );
+
+        const highlightWord = textRef.current?.querySelector(`.${styles.highlightWord}`);
+        if (highlightWord) {
+          gsap.fromTo(
+            highlightWord,
+            { textShadow: '0 0 0px rgba(255, 255, 255, 0)' },
+            {
+              textShadow: '0 0 40px rgba(255, 255, 255, 0.5)',
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top 65%',
+                end: 'center center',
+                scrub: 0.8,
+              },
+            }
+          );
+        }
+      }
+
+      // 3. Parallax on radial glow
       if (glowRef.current) {
         gsap.to(glowRef.current, {
           y: -80,
@@ -69,7 +115,11 @@ export default function Statement() {
 
       <div className={styles.contentContainer}>
         <h2 ref={textRef} className={styles.statementText}>
-          BUILDING DIGITAL <span className={styles.highlightWord}>EXPERIENCES</span> THAT MATTER.
+          <span className={styles.word}>BUILDING</span>{' '}
+          <span className={styles.word}>DIGITAL</span>{' '}
+          <span className={`${styles.word} ${styles.highlightWord}`}>EXPERIENCES</span>{' '}
+          <span className={styles.word}>THAT</span>{' '}
+          <span className={styles.word}>MATTER.</span>
         </h2>
       </div>
     </section>

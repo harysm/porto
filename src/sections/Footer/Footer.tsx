@@ -54,7 +54,7 @@ export default function Footer() {
     <footer ref={footerRef} id="footer" className={styles.footerSection}>
       <div className={styles.container}>
         <p ref={statementRef} className={styles.endingStatement}>
-          THANKS FOR SCROLLING.
+          DESIGNED TO INSPIRE. ENGINEERED TO LAST.
         </p>
 
         <div ref={bottomBarRef} className={styles.bottomBar}>
