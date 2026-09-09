@@ -72,6 +72,11 @@
   - [x] Production build verification (`next build`) passed with 0 errors
   - [x] End-to-end browser visual QA on local server passed with 0 runtime errors
   - [x] Video recording artifact captured: `portfolio_visual_qa_1788938620279.webp`
+- [x] **Feature: Minimal Floating Scroll Indicators (Opsi 2)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.0-standard-scrollbar` (commit `af3ab10`)
+  - [x] Native scrollbar browser disembunyikan total (`scrollbar-width: none`, `::-webkit-scrollbar: none`)
+  - [x] Dual floating indicators terpasang: 2px top progress bar & right-side vertical floating rail dengan live percentage
+  - [x] Verified via browser subagent: `scroll_progress_qa_1788939331394.webp`
 
 ---
 

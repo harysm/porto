@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Navigation from '@/components/Navigation/Navigation';
 import LoadingScreen from '@/components/LoadingScreen/LoadingScreen';
 import Cursor from '@/components/Cursor/Cursor';
+import ScrollProgress from '@/components/ScrollProgress/ScrollProgress';
 import Hero from '@/sections/Hero/Hero';
 import About from '@/sections/About/About';
 import SelectedWork from '@/sections/SelectedWork/SelectedWork';
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <Cursor />
+      <ScrollProgress />
       <LoadingScreen onComplete={() => setIsLoaded(true)} />
       <Navigation />
       <main id="main-content" className={styles.main}>
