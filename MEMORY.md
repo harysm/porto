@@ -148,11 +148,23 @@
   - [x] Ukuran font tetap tegas dan mudah dibaca (`clamp(0.88rem, 1.1vw, 1.05rem)`) tanpa tenggelam.
   - [x] Verified via browser subagent: `hero_section_clean_1788948792408.png` (0 error)
 
+- [x] **Feature: About System Specimen Card (Code Manifest)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat sebelum eksekusi: `v1.9-before-about-system-manifest`
+  - [x] Foto selfie cermin di kolom kiri About digantikan dengan **System Specimen Code Manifest Card (`engineer.manifest.ts`)** yang jauh lebih berkelas dan mencerminkan identitas software engineer.
+  - [x] Detail kartu:
+    - Editor window header dengan macOS dots (berwarna saat hover), judul file `engineer.manifest.ts`, dan live ping status `🟢 LIVE`.
+    - Line numbers `01` hingga `12` dalam font monospace tipis berdivider vertikal.
+    - Syntax highlighting monokrom & silver-blue: memuat metadata identitas Harys (origin robotik Arduino, fondasi RPL, fokus craft UI/UX & AI, obsesi *Web as Living Art*).
+    - Terminal footer status bar: `🟢 AVAILABLE FOR WORK` dan `MEDAN, ID`.
+  - [x] Terhubung langsung dengan GSAP entrance staggered reveal & scroll parallax scrub tanpa breaking change.
+  - [x] Verified via browser subagent: `about_section_manifest_1788949065748.png` (0 error)
+
 ---
 
 ## 4. Technical Debt & Known Limitations
 - Initial setup running. Dummy data used for projects, to be replaced by user later.
 - Form saat ini menggunakan protokol `mailto:` langsung ke `haryswork06@gmail.com`. Dapat di-upgrade ke headless email API (Web3Forms/Formspree/Resend) untuk pengiriman background tanpa membuka email client.
+
 
 
 

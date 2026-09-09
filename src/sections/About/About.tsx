@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './About.module.css';
@@ -156,25 +155,66 @@ export default function About() {
           </p>
           <div ref={lineRef} className={styles.verticalLine} />
 
-          {/* Editorial Portrait Card */}
-          <div ref={imageCardRef} className={styles.imageCard}>
-            <div className={styles.imageFrame}>
-              <Image
-                src="/images/profile.jpg"
-                alt="M Harys Rusty Wibawa"
-                width={360}
-                height={480}
-                className={styles.profileImage}
-                priority
-              />
-              <div className={styles.imageOverlay} />
+          {/* System Specimen Card */}
+          <div ref={imageCardRef} className={styles.manifestCard}>
+            <div className={styles.terminalHeader}>
+              <div className={styles.windowControls}>
+                <span className={styles.controlDot} />
+                <span className={styles.controlDot} />
+                <span className={styles.controlDot} />
+              </div>
+              <span className={styles.terminalTitle}>engineer.manifest.ts</span>
+              <span className={styles.terminalStatus}>
+                <span className={styles.statusPing} />
+                LIVE
+              </span>
             </div>
-            <div className={styles.imageMeta}>
-              <span className={styles.metaBadge}>
+
+            <div className={styles.codeBody}>
+              <div className={styles.lineNumbers}>
+                <span>01</span>
+                <span>02</span>
+                <span>03</span>
+                <span>04</span>
+                <span>05</span>
+                <span>06</span>
+                <span>07</span>
+                <span>08</span>
+                <span>09</span>
+                <span>10</span>
+                <span>11</span>
+                <span>12</span>
+              </div>
+              <pre className={styles.codeContent}>
+                <code>
+                  <span className={styles.keyword}>const</span>{' '}
+                  <span className={styles.identifier}>engineer</span> = &#123;{'\n'}
+                  {'  '}<span className={styles.property}>name</span>:{' '}
+                  <span className={styles.string}>&quot;M Harys Rusty W.&quot;</span>,{'\n'}
+                  {'  '}<span className={styles.property}>origin</span>:{' '}
+                  <span className={styles.string}>&quot;Robotics &amp; Arduino&quot;</span>,{'\n'}
+                  {'  '}<span className={styles.property}>foundation</span>:{' '}
+                  <span className={styles.string}>&quot;Software Eng. (RPL)&quot;</span>,{'\n'}
+                  {'  '}<span className={styles.property}>craft</span>: [{'\n'}
+                  {'    '}<span className={styles.string}>&quot;UI / UX Engineering&quot;</span>,{'\n'}
+                  {'    '}<span className={styles.string}>&quot;Motion &amp; Interaction&quot;</span>,{'\n'}
+                  {'    '}<span className={styles.string}>&quot;Applied AI Systems&quot;</span>{'\n'}
+                  {'  '}],{'\n'}
+                  {'  '}<span className={styles.property}>obsession</span>:{' '}
+                  <span className={styles.string}>&quot;Web as Living Art&quot;</span>,{'\n'}
+                  {'  '}<span className={styles.property}>status</span>:{' '}
+                  <span className={styles.string}>&quot;Available for Work&quot;</span>{'\n'}
+                  &#125;;
+                </code>
+              </pre>
+            </div>
+
+            <div className={styles.terminalFooter}>
+              <span className={styles.footerBadge}>
                 <span className={styles.metaDot} />
                 AVAILABLE FOR WORK
               </span>
-              <span className={styles.metaLocation}>MH — 2026</span>
+              <span className={styles.footerLocation}>MEDAN, ID</span>
             </div>
           </div>
         </div>
