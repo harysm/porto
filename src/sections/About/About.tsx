@@ -131,17 +131,6 @@ export default function About() {
         });
       }
 
-      gsap.to(headlineRef.current, {
-        y: -30,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
       gsap.to(metaGridRef.current, {
         y: 20,
         ease: 'none',

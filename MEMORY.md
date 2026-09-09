@@ -121,13 +121,16 @@
   - [x] Foto profil user diintegrasikan ke kolom kiri About sebagai editorial portrait card monokrom B&W kontras tinggi dengan live status badge `🟢 AVAILABLE FOR WORK`
   - [x] Statement section dilengkapi animasi scroll-driven word fill reveal (kata menyala berurutan saat scroll, `EXPERIENCES` memancarkan silver glow)
   - [x] Verified via browser subagent: `about_portrait_card_1788945307356.png`, `statement_word_fill_1788945347836.png`, `footer_ending_statement_1788945360379.png`
-- [x] **Feature: Cinematic Contact Modal & About Bio Narrative** *(COMPLETED)*
-  - [x] Checkpoint rollback tag dibuat: `v1.4-before-contact-modal`
-  - [x] Section About diperbarui dengan narasi Opsi 1 ("Where technical engineering meets visual art.", esensi RPL + web as interactive art) & penyesuaian metadata grid
-  - [x] Komponen `ContactModal` dark-glassmorphism terpasang pada tombol "GET IN TOUCH →" lengkap dengan backdrop blur 20px, input nama/email/pesan, direct submit, quick copy email, keyboard ESC listener, dan body scroll lock
-  - [x] Verified via browser subagent: `about_section_verification_1788945875111.png` & `contact_modal_open_1788945929728.png` (0 error)
+- [x] **Feature: About Title Unclipping, Portrait Studio Framing & Contact Form Polish** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.5-before-title-crop-fix`
+  - [x] Bug About title clipping diperbaiki: menghapus scrub parallax ganda pada `headlineRef` di `About.tsx` dan menyetel `overflow: visible; padding-top: 8px;` pada `.headlineWrapper` di `About.module.css`. Judul "Where technical engineering meets visual art." tampil 100% utuh tanpa kepotong saat scroll masuk.
+  - [x] Framing foto profil About dipercantik: crop diperketat (`scale: 1.36`, `object-position: 50% 28%`, `aspect-ratio: 4 / 5`) untuk membuang lampu plafon & background ruangan yang berantakan, serta penambahan studio radial vignette overlay gelap untuk memfokuskan ekspresi wajah Harys.
+  - [x] Tombol submit modal kontak disederhanakan menjadi `SEND →` dan penjelasan alur dispatch email (tanpa perlu database) didokumentasikan.
+  - [x] Verified via browser subagent: `about_section_headline_full_1788946484602.png` & `contact_modal_open_verified_1788946546684.png` (0 error)
 
 ---
 
 ## 4. Technical Debt & Known Limitations
 - Initial setup running. Dummy data used for projects, to be replaced by user later.
+- Form saat ini menggunakan protokol `mailto:` langsung ke `haryswork06@gmail.com`. Dapat di-upgrade ke headless email API (Web3Forms/Formspree/Resend) untuk pengiriman background tanpa membuka email client.
+

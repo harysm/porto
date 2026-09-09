@@ -155,7 +155,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
             <div className={styles.actions}>
               <button type="submit" className={styles.submitButton}>
-                SEND INQUIRY →
+                SEND →
               </button>
 
               <button
