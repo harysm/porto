@@ -138,13 +138,22 @@
     2. `2021 — 2024`: Software Engineering (RPL) di SMKN 9 Medan — core programming paradigms, algoritma, dan eksplorasi web autodidak.
     3. `2025 — PRESENT`: Frontend Developer & Tech Consultant (MSME Digital Solutions & AI) — arsitektur web nyata untuk beragam UMKM selama 9 bulan + integrasi AI modern.
   - [x] Komponen `Experience.tsx` dan `Experience.module.css` diperbarui: rendering deskripsi rapi dengan border divider halus, sinkronisasi refresh GSAP ScrollTrigger setelah mount, dan penghapusan transisi transform CSS yang berpotensi bentrok.
-  - [x] Verified via browser subagent: `experience_timeline_cards_1788947381753.png` & `experience_timeline_all_cards_1788947394018.png` (0 error)
+- [x] **Feature: Pure Text Hero Identity Elevation (Anti-AI-Slop Refinement)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.8-before-clean-hero-text`
+  - [x] Sesuai feedback user, seluruh ornamen capsule pill, border, background, dan pulsing dot dihapus total untuk menjaga kemurnian estetika minimalis Swiss (*no AI slop*).
+  - [x] Identitas Hero diformat sebagai teks murni (`<p className={styles.label}>`) dengan tipografi berkelas:
+    - Nama (`M HARYS RUSTY WIBAWA`): Pure White (`#FFFFFF`, weight 600, letter-spacing 0.16em).
+    - Pemisah: Em dash (`—`, subtle opacity 0.35).
+    - Profesi (`FRONTEND DEVELOPER`): Bright Silver (`#CFCFCF`, weight 400, letter-spacing 0.18em).
+  - [x] Ukuran font tetap tegas dan mudah dibaca (`clamp(0.88rem, 1.1vw, 1.05rem)`) tanpa tenggelam.
+  - [x] Verified via browser subagent: `hero_section_clean_1788948792408.png` (0 error)
 
 ---
 
 ## 4. Technical Debt & Known Limitations
 - Initial setup running. Dummy data used for projects, to be replaced by user later.
 - Form saat ini menggunakan protokol `mailto:` langsung ke `haryswork06@gmail.com`. Dapat di-upgrade ke headless email API (Web3Forms/Formspree/Resend) untuk pengiriman background tanpa membuka email client.
+
 
 
 

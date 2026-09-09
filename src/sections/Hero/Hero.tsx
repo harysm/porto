@@ -16,7 +16,7 @@ interface HeroProps {
 export default function Hero({ isReady }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const orbitWrapperRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLParagraphElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subTextRef = useRef<HTMLParagraphElement>(null);
   const verticalLineRef = useRef<HTMLDivElement>(null);
@@ -180,12 +180,11 @@ export default function Hero({ isReady }: HeroProps) {
       </div>
       <div className={styles.heroContent}>
         <div className={styles.leftCol}>
-          <div ref={labelRef} className={styles.label}>
-            <span className={styles.labelDot} />
+          <p ref={labelRef} className={styles.label}>
             <span className={styles.labelName}>M Harys Rusty Wibawa</span>
             <span className={styles.labelSeparator}>—</span>
             <span className={styles.labelRole}>Frontend Developer</span>
-          </div>
+          </p>
 
           <h1 ref={headlineRef} className={styles.headline}>
             <span className={styles.headlineLineWrapper}>
