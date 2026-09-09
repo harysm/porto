@@ -163,7 +163,7 @@ export default function Hero({ isReady }: HeroProps) {
 
   return (
     <section ref={sectionRef} id="hero" className={styles.hero}>
-      <PixelGrid />
+      <PixelGrid variant="hero" showSpotlight={true} showParticles={true} particleCount={20} />
       <div className={styles.heroContent}>
         <div className={styles.leftCol}>
           <p ref={labelRef} className={styles.label}>

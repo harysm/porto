@@ -77,6 +77,12 @@
   - [x] Native scrollbar browser disembunyikan total (`scrollbar-width: none`, `::-webkit-scrollbar: none`)
   - [x] Dual floating indicators terpasang: 2px top progress bar & right-side vertical floating rail dengan live percentage
   - [x] Verified via browser subagent: `scroll_progress_qa_1788939331394.webp`
+- [x] **Feature: Interactive Digital Pixel Grid Background in Hero** *(COMPLETED)*
+  - [x] Subtle geometric 36px digital cross-dot grid dengan radial vignette mask
+  - [x] Interactive mouse-following spotlight glow (mix-blend-mode: screen, 0.12 lerp factor)
+  - [x] Floating ambient micro-pixels (2px-3px particles melayang halus dan berdenyut)
+  - [x] GSAP ScrollTrigger parallax pada grid layer saat digulir
+  - [x] Verified via browser subagent visual QA: `pixel_grid_hero_qa_1788939849724.webp` (0 console error)
 
 ---
 

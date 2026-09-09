@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import PixelGrid from '@/components/PixelGrid/PixelGrid';
 import styles from './Statement.module.css';
 
 export default function Statement() {
@@ -63,6 +64,7 @@ export default function Statement() {
 
   return (
     <section ref={sectionRef} id="statement" className={styles.statementSection}>
+      <PixelGrid variant="statement" showParticles={true} particleCount={24} />
       <div ref={glowRef} className={styles.radialGlow} />
 
       <div className={styles.contentContainer}>

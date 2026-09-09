@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { skills } from '@/data/skills';
+import PixelGrid from '@/components/PixelGrid/PixelGrid';
 import styles from './Skills.module.css';
 
 export default function Skills() {
@@ -63,6 +64,7 @@ export default function Skills() {
 
   return (
     <section ref={sectionRef} id="skills" className={styles.skillsSection}>
+      <PixelGrid variant="subtle" showParticles={false} />
       <div className={styles.container}>
         {/* Header Row */}
         <div ref={headerRef} className={styles.headerRow}>

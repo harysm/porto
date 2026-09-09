@@ -26,6 +26,30 @@
   will-change: transform;
 }
 
+/* Subtle Variant for Content Sections (Skills, Contact) */
+.subtlePattern {
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 85%);
+  opacity: 0.65;
+}
+
+/* Statement Variant for Visual Statement Section */
+.statementPattern {
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 60%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 60%, transparent 80%);
+  opacity: 0.75;
+}
+
 /* Mouse-following Spotlight Glow */
 .spotlightGlow {
   position: absolute;
@@ -93,7 +117,7 @@
     display: none;
   }
 
-  .gridPattern {
+  .gridPattern, .subtlePattern, .statementPattern {
     background-size: 28px 28px;
     mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.6) 0%, transparent 80%);
     -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.6) 0%, transparent 80%);

@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import MagneticButton from '@/components/MagneticButton/MagneticButton';
+import PixelGrid from '@/components/PixelGrid/PixelGrid';
 import styles from './Contact.module.css';
 
 export default function Contact() {
@@ -83,6 +84,7 @@ export default function Contact() {
 
   return (
     <section ref={sectionRef} id="contact" className={styles.contactSection}>
+      <PixelGrid variant="subtle" showParticles={true} particleCount={14} />
       <div className={styles.container}>
         {/* Left Column: Big Statement Headline */}
         <div className={styles.leftCol}>

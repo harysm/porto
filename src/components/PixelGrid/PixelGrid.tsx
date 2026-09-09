@@ -14,7 +14,21 @@ interface PixelData {
   delay: number;
 }
 
-export default function PixelGrid() {
+interface PixelGridProps {
+  variant?: 'hero' | 'subtle' | 'statement';
+  showSpotlight?: boolean;
+  showParticles?: boolean;
+  particleCount?: number;
+  className?: string;
+}
+
+export default function PixelGrid({
+  variant = 'hero',
+  showSpotlight = false,
+  showParticles = true,
+  particleCount = 16,
+  className = '',
+}: PixelGridProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const gridPatternRef = useRef<HTMLDivElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
@@ -22,22 +36,23 @@ export default function PixelGrid() {
   const [isSpotlightActive, setIsSpotlightActive] = useState(false);
 
   useEffect(() => {
-    // Generate particles client-side to prevent SSR hydration mismatch
-    const generated: PixelData[] = Array.from({ length: 18 }).map((_, i) => ({
-      id: i,
-      top: `${15 + Math.random() * 70}%`,
-      left: `${10 + Math.random() * 80}%`,
-      size: Math.random() > 0.6 ? 3 : 2,
-      duration: 4 + Math.random() * 4,
-      delay: Math.random() * 3,
-    }));
-    setPixels(generated);
+    if (showParticles) {
+      const generated: PixelData[] = Array.from({ length: particleCount }).map((_, i) => ({
+        id: i,
+        top: `${12 + Math.random() * 76}%`,
+        left: `${8 + Math.random() * 84}%`,
+        size: Math.random() > 0.6 ? 3 : 2,
+        duration: 4 + Math.random() * 4,
+        delay: Math.random() * 3,
+      }));
+      setPixels(generated);
+    }
 
     const isTouch = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Mouse movement spotlight follower
-    if (!isTouch && spotlightRef.current) {
+    // Mouse movement spotlight follower (if enabled)
+    if (showSpotlight && !isTouch && spotlightRef.current) {
       let targetX = -500;
       let targetY = -500;
       let currentX = -500;
@@ -92,7 +107,7 @@ export default function PixelGrid() {
       gsap.registerPlugin(ScrollTrigger);
 
       const tween = gsap.to(gridPatternRef.current, {
-        y: -60,
+        y: variant === 'hero' ? -60 : -40,
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,
@@ -106,39 +121,54 @@ export default function PixelGrid() {
         tween.kill();
       };
     }
-  }, []);
+  }, [showParticles, particleCount, showSpotlight, variant]);
+
+  const patternClass =
+    variant === 'subtle'
+      ? styles.subtlePattern
+      : variant === 'statement'
+      ? styles.statementPattern
+      : styles.gridPattern;
 
   return (
-    <div ref={containerRef} className={styles.pixelGridContainer} aria-hidden="true">
-      {/* Corner Ambient Glow */}
-      <div className={styles.topAtmosphere} />
+    <div
+      ref={containerRef}
+      className={`${styles.pixelGridContainer} ${className}`}
+      aria-hidden="true"
+    >
+      {/* Corner Ambient Glow for Hero */}
+      {variant === 'hero' && <div className={styles.topAtmosphere} />}
 
       {/* Repeating Digital Pixel Grid Pattern */}
-      <div ref={gridPatternRef} className={styles.gridPattern} />
+      <div ref={gridPatternRef} className={`${styles.gridPattern} ${patternClass}`} />
 
       {/* Mouse Spotlight */}
-      <div
-        ref={spotlightRef}
-        className={`${styles.spotlightGlow} ${isSpotlightActive ? styles.spotlightActive : ''}`}
-      />
+      {showSpotlight && (
+        <div
+          ref={spotlightRef}
+          className={`${styles.spotlightGlow} ${isSpotlightActive ? styles.spotlightActive : ''}`}
+        />
+      )}
 
       {/* Floating Ambient Micro-Pixels */}
-      <div className={styles.particlesContainer}>
-        {pixels.map((p) => (
-          <div
-            key={p.id}
-            className={styles.microPixel}
-            style={{
-              top: p.top,
-              left: p.left,
-              width: `${p.size}px`,
-              height: `${p.size}px`,
-              animationDuration: `${p.duration}s`,
-              animationDelay: `${p.delay}s`,
-            }}
-          />
-        ))}
-      </div>
+      {showParticles && (
+        <div className={styles.particlesContainer}>
+          {pixels.map((p) => (
+            <div
+              key={p.id}
+              className={styles.microPixel}
+              style={{
+                top: p.top,
+                left: p.left,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                animationDuration: `${p.duration}s`,
+                animationDelay: `${p.delay}s`,
+              }}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
