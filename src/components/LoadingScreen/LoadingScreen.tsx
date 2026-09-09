@@ -13,15 +13,24 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const logoRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLDivElement>(null);
   const [shouldRender, setShouldRender] = useState(true);
+  const hasCompletedRef = useRef(false);
 
   useEffect(() => {
+    const notifyComplete = () => {
+      if (hasCompletedRef.current) return;
+      hasCompletedRef.current = true;
+      onComplete();
+    };
+
     // Check if user already loaded in this session or prefers reduced motion
     const hasLoaded = sessionStorage.getItem('mh_has_loaded');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (hasLoaded || prefersReducedMotion) {
-      setShouldRender(false);
-      onComplete();
+      if (containerRef.current) {
+        containerRef.current.style.display = 'none';
+      }
+      notifyComplete();
       return;
     }
 
@@ -31,7 +40,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         onComplete: () => {
           sessionStorage.setItem('mh_has_loaded', 'true');
           setShouldRender(false);
-          onComplete();
+          notifyComplete();
         },
       });
 

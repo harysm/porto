@@ -37,7 +37,8 @@ export function initSmoothScroll(): () => void {
   };
 
   gsap.ticker.add(tickerCallback);
-  gsap.ticker.lagSmoothing(0);
+  // Safe lag smoothing: prevents giant time jumps and tab-switch freezes
+  gsap.ticker.lagSmoothing(500, 33);
 
   // Debounced window resize handler to keep ScrollTrigger positions accurate
   let resizeTimeout: ReturnType<typeof setTimeout>;

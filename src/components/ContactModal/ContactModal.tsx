@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, FormEvent } from 'react';
+import { useState, useEffect, useRef, useCallback, FormEvent } from 'react';
 import styles from './ContactModal.module.css';
 
 interface ContactModalProps {
@@ -27,7 +27,6 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
       }, 100);
     } else {
       document.body.style.overflow = '';
-      setStatus('idle');
     }
 
     return () => {
@@ -35,17 +34,22 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     };
   }, [isOpen]);
 
+  const handleClose = useCallback(() => {
+    setStatus('idle');
+    onClose();
+  }, [onClose]);
+
   // Handle ESC key to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
-        onClose();
+        handleClose();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, handleClose]);
 
   // Submit handler: opens pre-filled email client with rich template
   const handleSubmit = (e: FormEvent) => {
@@ -79,7 +83,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
       className={`${styles.backdrop} ${isOpen ? styles.backdropOpen : ''}`}
       onClick={(e) => {
         if (cardRef.current && !cardRef.current.contains(e.target as Node)) {
-          onClose();
+          handleClose();
         }
       }}
       aria-modal="true"
@@ -88,7 +92,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
       <div ref={cardRef} className={styles.modalCard}>
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           className={styles.closeButton}
           aria-label="Close modal"
         >

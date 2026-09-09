@@ -1,13 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import styles from './Cursor.module.css';
 
 export default function Cursor() {
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
-  const [cursorType, setCursorType] = useState<'default' | 'pointer' | 'view'>('default');
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     // Only run on desktop pointer devices and when not reduced motion
@@ -21,11 +19,44 @@ export default function Cursor() {
     let currentX = -100;
     let currentY = -100;
     let rafId: number;
+    let currentType: 'default' | 'pointer' | 'view' = 'default';
+    let isVisible = false;
+
+    const setVisible = (visible: boolean) => {
+      if (isVisible === visible) return;
+      isVisible = visible;
+      if (visible) {
+        ringRef.current?.classList.remove(styles.cursorHidden);
+        dotRef.current?.classList.remove(styles.cursorHidden);
+      } else {
+        ringRef.current?.classList.add(styles.cursorHidden);
+        dotRef.current?.classList.add(styles.cursorHidden);
+      }
+    };
+
+    const updateCursorType = (type: 'default' | 'pointer' | 'view') => {
+      if (currentType === type) return;
+      currentType = type;
+
+      const ring = ringRef.current;
+      const dot = dotRef.current;
+      if (!ring || !dot) return;
+
+      ring.classList.remove(styles.cursorPointer, styles.cursorView);
+      dot.classList.remove(styles.cursorDotHidden);
+
+      if (type === 'pointer') {
+        ring.classList.add(styles.cursorPointer);
+      } else if (type === 'view') {
+        ring.classList.add(styles.cursorView);
+        dot.classList.add(styles.cursorDotHidden);
+      }
+    };
 
     const handleMouseMove = (e: MouseEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
-      setIsVisible(true);
+      setVisible(true);
 
       // Instant update for center precision dot
       if (dotRef.current) {
@@ -38,7 +69,7 @@ export default function Cursor() {
 
       const viewEl = target.closest('[data-cursor="view"]');
       if (viewEl) {
-        setCursorType('view');
+        updateCursorType('view');
         return;
       }
 
@@ -46,19 +77,19 @@ export default function Cursor() {
         'button, a, [data-cursor="pointer"], [role="button"], input, textarea'
       );
       if (pointerEl) {
-        setCursorType('pointer');
+        updateCursorType('pointer');
         return;
       }
 
-      setCursorType('default');
+      updateCursorType('default');
     };
 
     const handleMouseLeave = () => {
-      setIsVisible(false);
+      setVisible(false);
     };
 
     const handleMouseEnter = () => {
-      setIsVisible(true);
+      setVisible(true);
     };
 
     const render = () => {
@@ -91,13 +122,7 @@ export default function Cursor() {
       {/* Outer Trailing Ring */}
       <div
         ref={ringRef}
-        className={`${styles.cursorContainer} ${
-          cursorType === 'pointer'
-            ? styles.cursorPointer
-            : cursorType === 'view'
-            ? styles.cursorView
-            : ''
-        } ${!isVisible ? styles.cursorHidden : ''}`}
+        className={`${styles.cursorContainer} ${styles.cursorHidden}`}
         aria-hidden="true"
       >
         <span className={styles.cursorText}>VIEW</span>
@@ -106,9 +131,7 @@ export default function Cursor() {
       {/* Center Precision Point Dot */}
       <div
         ref={dotRef}
-        className={`${styles.cursorDot} ${!isVisible ? styles.cursorHidden : ''} ${
-          cursorType === 'view' ? styles.cursorDotHidden : ''
-        }`}
+        className={`${styles.cursorDot} ${styles.cursorHidden}`}
         aria-hidden="true"
       />
     </>
