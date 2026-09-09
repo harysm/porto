@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   font-family: var(--font-body);
   text-transform: uppercase;
   margin-bottom: var(--space-6);
@@ -50,22 +50,25 @@
 
 .labelName {
   color: #FFFFFF;
-  font-size: clamp(0.88rem, 1.1vw, 1.05rem);
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
 .labelSeparator {
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1.1rem;
   user-select: none;
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.3);
 }
 
 .labelRole {
-  color: #CFCFCF;
-  font-size: clamp(0.82rem, 1vw, 0.95rem);
-  font-weight: 400;
-  letter-spacing: 0.18em;
+  color: #FFFFFF;
+  font-size: clamp(1.0rem, 1.25vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
 .headline {
@@ -191,16 +194,16 @@
   }
 
   .label {
-    gap: 8px;
+    gap: 10px;
     margin-bottom: var(--space-4);
   }
 
   .labelName {
-    font-size: 0.82rem;
+    font-size: 0.95rem;
   }
 
   .labelRole {
-    font-size: 0.76rem;
+    font-size: 0.88rem;
   }
 
   .scrollIndicator {

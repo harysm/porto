@@ -165,6 +165,15 @@
     - Grid layout disetel presisi ke `grid-template-columns: 460px 1fr` dengan gap `clamp(48px, 5vw, 76px)` sehingga tidak ada lagi ruang hampa di antara kartu dan teks kanan.
     - Skala internal tipografi dinaikkan: font kode menjadi `0.82rem` dengan line-height `1.82` dan padding diperluas ke `22px 22px`.
   - [x] Verified via browser subagent: `about_section_centered_1788949265182.png` (0 error)
+- [x] **Feature: Hero Name & Profession Brightness & Legibility Elevation** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.11-before-hero-brighten`
+  - [x] Sesuai feedback user ("nama dan profesi saya di hero coba di terangin lagi gak keliatan"), visibilitas dan kontras nama serta profesi diangkat secara dramatis tanpa menambahkan border/titik (*zero AI-slop*):
+    - Nama (`.labelName`): Pure White (`#FFFFFF`), `font-weight: 700`, ukuran diperbesar ke `clamp(1.05rem, 1.35vw, 1.25rem)`, dengan luminous ambient text-shadow (`0 0 24px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.9)`).
+    - Separator (`.labelSeparator`): Ditingkatkan ke `rgba(255, 255, 255, 0.65)` dengan text-shadow halus.
+    - Profesi (`.labelRole`): Diubah dari `#CFCFCF` (weight 400) menjadi `#FFFFFF` (weight 600 semi-bold), ukuran diperbesar ke `clamp(1.0rem, 1.25vw, 1.18rem)`, dengan luminous ambient text-shadow.
+    - Responsif mobile: Ukuran font disesuaikan ke `0.95rem` dan `0.88rem` agar tetap proporsional dan tidak terpotong di layar kecil.
+  - [x] Build Next.js 15+ lulus 100% dengan 0 TypeScript/CSS error.
+  - [x] Verified via browser subagent: `hero_name_profession_brightened_1788949624848.png` (0 console error)
 
 ---
 
