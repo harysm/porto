@@ -60,7 +60,7 @@ export default function Footer() {
         <div ref={bottomBarRef} className={styles.bottomBar}>
           <span>&copy; 2026 M Harys Rusty Wibawa</span>
           <span className={styles.logoCenter}>MH.</span>
-          <span>Crafted with Next.js &amp; GSAP</span>
+          <span>Crafted from creative ideas with an obsession for detail</span>
         </div>
       </div>
     </footer>

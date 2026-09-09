@@ -110,8 +110,8 @@ export default function Contact() {
         <div ref={rightColRef} className={styles.rightCol}>
           <div className={styles.contactBlock}>
             <span className={styles.blockLabel}>Email</span>
-            <a href="mailto:hello@mharys.dev" className={styles.emailLink}>
-              hello@mharys.dev
+            <a href="mailto:haryswork06@gmail.com" className={styles.emailLink}>
+              haryswork06@gmail.com
             </a>
           </div>
 
@@ -120,7 +120,7 @@ export default function Contact() {
             <ul className={styles.socialRow}>
               <li>
                 <a
-                  href="https://github.com"
+                  href="https://github.com/harysm"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialLink}
@@ -130,22 +130,22 @@ export default function Contact() {
               </li>
               <li>
                 <a
-                  href="https://linkedin.com"
+                  href="https://x.com/Harys_rusty"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialLink}
                 >
-                  LinkedIn
+                  X (Twitter)
                 </a>
               </li>
               <li>
                 <a
-                  href="https://twitter.com"
+                  href="https://www.instagram.com/harys_rusty/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialLink}
                 >
-                  Twitter
+                  Instagram
                 </a>
               </li>
             </ul>
@@ -153,7 +153,7 @@ export default function Contact() {
 
           <div className={styles.ctaWrapper}>
             <MagneticButton>
-              <a href="mailto:hello@mharys.dev" className={styles.ctaButton}>
+              <a href="mailto:haryswork06@gmail.com" className={styles.ctaButton}>
                 GET IN TOUCH →
               </a>
             </MagneticButton>
