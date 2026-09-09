@@ -109,6 +109,12 @@
   - [x] Eyebrow label Hero diperbarui menjadi struktur editorial elegan: `M HARYS RUSTY WIBAWA — FRONTEND DEVELOPER`
   - [x] Hierarki tipografi diperjelas: nama dengan warna `var(--text-secondary)`, separator `var(--border-medium)`, dan role `var(--text-ghost)`
   - [x] Verified via browser subagent: `hero_eyebrow_label_1788943201009.png` (0 error, alignment rapi)
+- [x] **Feature: Celestial Orbit Background & Seamless Hero-About Transition** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.2-before-celestial-orbit`
+  - [x] Komponen `CelestialOrbit` (HTML5 Canvas 2D) dengan 4 concentric tilted coordinate rings, 15 satelit mikro dengan pulsing alpha & orbital trail
+  - [x] Interactive 3D mouse parallax tilt (lerp factor 0.08) memberikan dimensi ruang yang responsif
+  - [x] Seamless transition Hero -> About: potongan garis kaku dieliminasi via vertical dissolve mask (`linear-gradient(to bottom, black 65%, transparent 100%)`) & top ambient bleed
+  - [x] Verified via browser subagent: `hero_celestial_orbit_1788943546825.png` & `hero_about_transition_1788943573129.png` (0 error, 60fps)
 
 ---
 

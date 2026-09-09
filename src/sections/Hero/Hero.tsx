@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollTo } from '@/lib/smoothScroll';
 import MagneticButton from '@/components/MagneticButton/MagneticButton';
 import PixelGrid from '@/components/PixelGrid/PixelGrid';
+import CelestialOrbit from '@/components/CelestialOrbit/CelestialOrbit';
 import styles from './Hero.module.css';
 
 interface HeroProps {
@@ -14,6 +15,7 @@ interface HeroProps {
 
 export default function Hero({ isReady }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const orbitWrapperRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLParagraphElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subTextRef = useRef<HTMLParagraphElement>(null);
@@ -155,6 +157,15 @@ export default function Hero({ isReady }: HeroProps) {
             ease: 'none',
           },
           0
+        )
+        .to(
+          orbitWrapperRef.current,
+          {
+            y: 80,
+            opacity: 0.2,
+            ease: 'none',
+          },
+          0
         );
     }, sectionRef);
 
@@ -163,7 +174,10 @@ export default function Hero({ isReady }: HeroProps) {
 
   return (
     <section ref={sectionRef} id="hero" className={styles.hero}>
-      <PixelGrid variant="hero" showSpotlight={true} showParticles={true} particleCount={20} />
+      <PixelGrid variant="hero" showSpotlight={true} showParticles={false} />
+      <div ref={orbitWrapperRef} className={styles.orbitWrapper}>
+        <CelestialOrbit />
+      </div>
       <div className={styles.heroContent}>
         <div className={styles.leftCol}>
           <p ref={labelRef} className={styles.label}>
