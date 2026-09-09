@@ -131,12 +131,20 @@
   - [x] Tipografi dinaikkan ukurannya (+40%) ke `clamp(0.85rem, 1.1vw, 1rem)` dengan nama Pure White (`#FFFFFF`, weight 600) dan role Bright Silver (`#E2E2E2`, weight 500).
   - [x] Ditambahkan pulsing beacon radar dot (`.labelDot`) yang berdenyut lembut untuk menarik perhatian pengunjung.
   - [x] Responsif di layar mobile (<640px) dengan auto-scaling dan border-radius yang proporsional.
-  - [x] Verified via browser subagent: `hero_identity_badge_1788946704544.png` (0 error)
+- [x] **Feature: Real Experience & Timeline Milestones Integration** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.7-before-experience-journey`
+  - [x] Data `experience.ts` diperbarui dari dummy menjadi 3 milestone otentik perjalanan Harys:
+    1. `2017 — 2020`: Robotics & Hardware Explorer (Arduino & Microcontroller Labs) — problem-solving dasar & logika sensorik.
+    2. `2021 — 2024`: Software Engineering (RPL) di SMKN 9 Medan — core programming paradigms, algoritma, dan eksplorasi web autodidak.
+    3. `2025 — PRESENT`: Frontend Developer & Tech Consultant (MSME Digital Solutions & AI) — arsitektur web nyata untuk beragam UMKM selama 9 bulan + integrasi AI modern.
+  - [x] Komponen `Experience.tsx` dan `Experience.module.css` diperbarui: rendering deskripsi rapi dengan border divider halus, sinkronisasi refresh GSAP ScrollTrigger setelah mount, dan penghapusan transisi transform CSS yang berpotensi bentrok.
+  - [x] Verified via browser subagent: `experience_timeline_cards_1788947381753.png` & `experience_timeline_all_cards_1788947394018.png` (0 error)
 
 ---
 
 ## 4. Technical Debt & Known Limitations
 - Initial setup running. Dummy data used for projects, to be replaced by user later.
 - Form saat ini menggunakan protokol `mailto:` langsung ke `haryswork06@gmail.com`. Dapat di-upgrade ke headless email API (Web3Forms/Formspree/Resend) untuk pengiriman background tanpa membuka email client.
+
 
 

@@ -55,8 +55,9 @@ export default function Experience() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: item,
-            start: 'top 80%',
+            start: 'top 85%',
             toggleActions: 'play none none none',
+            invalidateOnRefresh: true,
           },
         });
 
@@ -87,7 +88,15 @@ export default function Experience() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Refresh ScrollTrigger after slight delay to ensure pinned spacers from SelectedWork are accounted for
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 200);
+
+    return () => {
+      clearTimeout(timer);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -113,6 +122,9 @@ export default function Experience() {
                     <span className={styles.year}>{item.year}</span>
                     <h3 className={styles.role}>{item.role}</h3>
                     <span className={styles.company}>{item.company}</span>
+                    {item.description && (
+                      <p className={styles.description}>{item.description}</p>
+                    )}
                   </div>
 
                   <div className={styles.connectorDot} />
