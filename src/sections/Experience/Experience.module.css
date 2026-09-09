@@ -1,0 +1,169 @@
+.experienceSection {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 120px 48px;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--space-16);
+  text-align: center;
+}
+
+.sectionLabel {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-ghost);
+  margin-bottom: var(--space-4);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* Timeline Container */
+.timelineTrack {
+  position: relative;
+  width: 100%;
+  padding: 40px 0;
+}
+
+/* Central Line */
+.centerLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background-color: var(--border-light);
+  transform-origin: top;
+  will-change: transform;
+}
+
+/* Timeline Entries */
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  list-style: none;
+}
+
+.entryItem {
+  position: relative;
+  width: 100%;
+  display: flex;
+}
+
+.entryLeft {
+  justify-content: flex-start;
+}
+
+.entryRight {
+  justify-content: flex-end;
+}
+
+.card {
+  position: relative;
+  width: 44%;
+  padding: 32px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: border-color 0.3s var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--border-medium);
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.role {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.company {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+/* Connector Dot */
+.connectorDot {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--border-medium);
+  z-index: 2;
+  transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.connectorDot.active {
+  background-color: var(--text-primary);
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .experienceSection {
+    padding: 80px 24px;
+  }
+
+  .centerLine {
+    left: 20px;
+    transform: none;
+  }
+
+  .entryItem {
+    justify-content: flex-end;
+    padding-left: 48px;
+  }
+
+  .card {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .connectorDot {
+    left: 20px;
+    transform: translate(-50%, -50%) scale(0);
+  }
+}

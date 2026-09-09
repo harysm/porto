@@ -49,7 +49,12 @@
   - [x] Project card hover effects (visual scale 1.04, title translateY, arrow slide)
   - [x] Seamless responsive fallback (mobile vertical stack with scroll-triggered fade in)
   - [x] Production build validation passed with 0 errors
-- [ ] **Fase 5: Skills Grid + Experience Timeline**
+- [x] **Fase 5: Skills Grid + Experience Timeline** *(COMPLETED)*
+  - [x] Editorial Technologies grid (3-column desktop, 2-column tablet, 1-column mobile) with border accents & hover highlights
+  - [x] Vertical Experience timeline with dynamic center spine line growth driven by scroll progress
+  - [x] Alternating left/right node entrance with back-easing connector dots & active glow
+  - [x] Mobile responsive alignment (spine shifts to 20px margin, cards right-aligned)
+  - [x] Production build validation passed with 0 errors
 - [ ] **Fase 6: Visual Statement + Contact + Cinematic Footer**
 - [ ] **Fase 7: Custom Cursor + Micro-interactions + Polish**
 - [ ] **Fase 8: Responsive + Performance + Final QA**
