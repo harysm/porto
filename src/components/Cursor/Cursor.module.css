@@ -2,10 +2,10 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
   background: transparent;
   pointer-events: none;
   z-index: 9999;
@@ -15,12 +15,34 @@
   align-items: center;
   will-change: transform, width, height, background-color;
   transform: translate(-50%, -50%);
-  transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out), background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out), background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), opacity 0.25s ease;
+}
+
+/* Center Precision Dot (Follows cursor instantly) */
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.cursorDotHidden {
+  opacity: 0 !important;
+  transform: translate(-50%, -50%) scale(0) !important;
 }
 
 .cursorText {
   font-family: var(--font-body);
-  font-size: 0.55rem;
+  font-size: 0.6rem;
   letter-spacing: 0.15em;
   font-weight: 700;
   text-transform: uppercase;
@@ -33,16 +55,16 @@
 
 /* Hover States */
 .cursorPointer {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   background-color: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.9);
 }
 
 .cursorView {
-  width: 72px;
-  height: 72px;
-  background-color: rgba(255, 255, 255, 0.95);
+  width: 76px;
+  height: 76px;
+  background-color: #ffffff;
   border-color: #ffffff;
   mix-blend-mode: normal;
 }
@@ -56,7 +78,8 @@
 }
 
 @media (max-width: 1024px), (pointer: coarse) {
-  .cursorContainer {
+  .cursorContainer,
+  .cursorDot {
     display: none !important;
   }
 }

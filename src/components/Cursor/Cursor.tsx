@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import styles from './Cursor.module.css';
 
 export default function Cursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
   const [cursorType, setCursorType] = useState<'default' | 'pointer' | 'view'>('default');
   const [isVisible, setIsVisible] = useState(false);
 
@@ -26,6 +27,11 @@ export default function Cursor() {
       targetY = e.clientY;
       setIsVisible(true);
 
+      // Instant update for center precision dot
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
+      }
+
       // Event delegation for cursor hover types
       const target = e.target as HTMLElement | null;
       if (!target) return;
@@ -37,7 +43,7 @@ export default function Cursor() {
       }
 
       const pointerEl = target.closest(
-        'button, a, [data-cursor="pointer"], [role="button"]'
+        'button, a, [data-cursor="pointer"], [role="button"], input, textarea'
       );
       if (pointerEl) {
         setCursorType('pointer');
@@ -56,12 +62,12 @@ export default function Cursor() {
     };
 
     const render = () => {
-      // Lerp interpolation: factor 0.16 for ultra-smooth follow
-      currentX += (targetX - currentX) * 0.16;
-      currentY += (targetY - currentY) * 0.16;
+      // Smooth lerp for outer ring follower
+      currentX += (targetX - currentX) * 0.18;
+      currentY += (targetY - currentY) * 0.18;
 
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
       }
 
       rafId = requestAnimationFrame(render);
@@ -81,18 +87,30 @@ export default function Cursor() {
   }, []);
 
   return (
-    <div
-      ref={cursorRef}
-      className={`${styles.cursorContainer} ${
-        cursorType === 'pointer'
-          ? styles.cursorPointer
-          : cursorType === 'view'
-          ? styles.cursorView
-          : ''
-      } ${!isVisible ? styles.cursorHidden : ''}`}
-      aria-hidden="true"
-    >
-      <span className={styles.cursorText}>VIEW</span>
-    </div>
+    <>
+      {/* Outer Trailing Ring */}
+      <div
+        ref={ringRef}
+        className={`${styles.cursorContainer} ${
+          cursorType === 'pointer'
+            ? styles.cursorPointer
+            : cursorType === 'view'
+            ? styles.cursorView
+            : ''
+        } ${!isVisible ? styles.cursorHidden : ''}`}
+        aria-hidden="true"
+      >
+        <span className={styles.cursorText}>VIEW</span>
+      </div>
+
+      {/* Center Precision Point Dot */}
+      <div
+        ref={dotRef}
+        className={`${styles.cursorDot} ${!isVisible ? styles.cursorHidden : ''} ${
+          cursorType === 'view' ? styles.cursorDotHidden : ''
+        }`}
+        aria-hidden="true"
+      />
+    </>
   );
 }

@@ -128,6 +128,13 @@ button {
   cursor: pointer;
 }
 
+/* Desktop Custom Cursor - Hide Native Windows Cursor on Desktop pointer devices */
+@media (min-width: 1025px) and (pointer: fine) {
+  *, *::before, *::after, html, body {
+    cursor: none !important;
+  }
+}
+
 /* Selection Styling */
 ::selection {
   background: var(--text-primary);
