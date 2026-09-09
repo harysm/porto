@@ -99,6 +99,11 @@
   - [x] Dual-layer architecture: Instant center precision dot (5px) + smooth trailing follower ring dengan lerp physics
   - [x] Adaptive morphing: ring membesar saat hover link/button dan berubah menjadi badge bulat "VIEW" pada kartu proyek
   - [x] Verified via browser subagent: `custom_cursor_qa_1788940926150.webp` (0 console error)
+- [x] **Maintenance: Git Author Identity Reset & History Cleanup** *(COMPLETED)*
+  - [x] Global & Local Git configuration diset permanen ke `harysm` (`haryswibawa06@gmail.com`)
+  - [x] Seluruh 14 commit history di-rewrite bersih (author & committer) ke `harysm <haryswibawa06@gmail.com>`
+  - [x] Git reflog & original refs di-prune dan garbage collected, jejak author lama terhapus total
+  - [x] Remote repository tetap 100% lokal (belum ada remote GitHub yang terhubung)
 
 ---
 
