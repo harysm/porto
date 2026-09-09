@@ -123,7 +123,7 @@ export default function SelectedWork() {
         <div ref={innerContainerRef} className={styles.innerContainer}>
           <div ref={trackRef} className={styles.horizontalTrack}>
             {projects.map((project) => (
-              <div key={project.id} className={styles.projectCard}>
+              <div key={project.id} className={styles.projectCard} data-cursor="view">
                 <div className={styles.visualArea}>
                   <div
                     className={styles.visualBg}

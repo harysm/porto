@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollTo } from '@/lib/smoothScroll';
+import MagneticButton from '@/components/MagneticButton/MagneticButton';
 import styles from './Hero.module.css';
 
 interface HeroProps {
@@ -192,17 +193,20 @@ export default function Hero({ isReady }: HeroProps) {
         </div>
       </div>
 
-      <div
-        ref={scrollIndicatorRef}
-        className={styles.scrollIndicator}
-        onClick={() => scrollTo('#about')}
-        role="button"
-        tabIndex={0}
-        aria-label="Scroll to About section"
-      >
-        <span className={styles.scrollDot} />
-        <span className={styles.scrollText}>SCROLL</span>
-      </div>
+      <MagneticButton className={styles.scrollIndicatorWrapper}>
+        <div
+          ref={scrollIndicatorRef}
+          className={styles.scrollIndicator}
+          onClick={() => scrollTo('#about')}
+          role="button"
+          tabIndex={0}
+          aria-label="Scroll to About section"
+          data-cursor="pointer"
+        >
+          <span className={styles.scrollDot} />
+          <span className={styles.scrollText}>SCROLL</span>
+        </div>
+      </MagneticButton>
     </section>
   );
 }

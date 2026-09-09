@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import MagneticButton from '@/components/MagneticButton/MagneticButton';
 import styles from './Contact.module.css';
 
 export default function Contact() {
@@ -149,9 +150,11 @@ export default function Contact() {
           </div>
 
           <div className={styles.ctaWrapper}>
-            <a href="mailto:hello@mharys.dev" className={styles.ctaButton}>
-              GET IN TOUCH →
-            </a>
+            <MagneticButton>
+              <a href="mailto:hello@mharys.dev" className={styles.ctaButton}>
+                GET IN TOUCH →
+              </a>
+            </MagneticButton>
           </div>
         </div>
       </div>

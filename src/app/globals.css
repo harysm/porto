@@ -125,6 +125,13 @@ button {
   color: var(--bg-primary);
 }
 
+/* Desktop Cursor Handling */
+@media (min-width: 1025px) and (pointer: fine) {
+  body, a, button, [role="button"], input, textarea {
+    cursor: none !important;
+  }
+}
+
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
