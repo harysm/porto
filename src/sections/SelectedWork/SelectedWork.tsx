@@ -37,7 +37,7 @@ export default function SelectedWork() {
       if (!trackRef.current || !outerWrapperRef.current || !innerContainerRef.current) return;
 
       const track = trackRef.current;
-      const getScrollDistance = () => track.scrollWidth - window.innerWidth + 96;
+      const getScrollDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 96);
 
       const horizontalTween = gsap.to(track, {
         x: () => -getScrollDistance(),

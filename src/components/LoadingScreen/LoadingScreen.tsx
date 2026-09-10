@@ -13,8 +13,14 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const logoRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLDivElement>(null);
   const [shouldRender, setShouldRender] = useState(true);
-
+  const hasCompletedRef = useRef(false);
   useEffect(() => {
+    const notifyComplete = () => {
+      if (hasCompletedRef.current) return;
+      hasCompletedRef.current = true;
+      onComplete();
+    };
+
     let hasLoaded = false;
     try {
       hasLoaded = sessionStorage.getItem('mh_has_loaded') === 'true';
@@ -23,8 +29,11 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
     }
 
     if (hasLoaded) {
+      if (containerRef.current) {
+        containerRef.current.style.display = 'none';
+      }
       setShouldRender(false);
-      onComplete();
+      notifyComplete();
       return;
     }
 
@@ -38,7 +47,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             // Safari private mode safe
           }
           setShouldRender(false);
-          onComplete();
+          notifyComplete();
         },
       });
 

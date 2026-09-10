@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import styles from './ScrollProgress.module.css';
 
 export default function ScrollProgress() {
   const topBarRef = useRef<HTMLDivElement>(null);
   const thumbRef = useRef<HTMLDivElement>(null);
-  const [percentText, setPercentText] = useState('0%');
-  const [isScrolling, setIsScrolling] = useState(false);
+  const railWrapperRef = useRef<HTMLDivElement>(null);
+  const percentRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let scrollTimeout: ReturnType<typeof setTimeout>;
@@ -25,19 +25,27 @@ export default function ScrollProgress() {
         topBarRef.current.style.transform = `scaleX(${progress})`;
       }
 
-      // 2. Update vertical floating rail thumb (track is 140px, thumb is 28px -> travel distance is 112px)
+      // 2. Update vertical floating rail thumb (track 140px - thumb 28px = 112px travel)
       if (thumbRef.current) {
-        const travelDistance = 140 - 28;
-        thumbRef.current.style.transform = `translateY(${progress * travelDistance}px)`;
+        thumbRef.current.style.transform = `translateY(${progress * 112}px)`;
       }
 
-      setPercentText(`${Math.round(progress * 100)}%`);
+      // 3. Update percentage text directly via DOM (zero React re-renders)
+      if (percentRef.current) {
+        percentRef.current.textContent = `${Math.round(progress * 100)}%`;
+      }
 
-      setIsScrolling(true);
+      // 4. Update rail visibility directly via classList
+      if (railWrapperRef.current) {
+        railWrapperRef.current.classList.add(styles.scrolling);
+      }
+
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
-        setIsScrolling(false);
-      }, 1000);
+        if (railWrapperRef.current) {
+          railWrapperRef.current.classList.remove(styles.scrolling);
+        }
+      }, 800);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -56,10 +64,11 @@ export default function ScrollProgress() {
 
       {/* Right-side Floating Vertical Progress Rail */}
       <div
-        className={`${styles.verticalRailWrapper} ${isScrolling ? styles.scrolling : ''}`}
+        ref={railWrapperRef}
+        className={styles.verticalRailWrapper}
         aria-hidden="true"
       >
-        <span className={styles.railPercent}>{percentText}</span>
+        <span ref={percentRef} className={styles.railPercent}>0%</span>
         <div className={styles.railTrack}>
           <div ref={thumbRef} className={styles.railThumb} />
         </div>

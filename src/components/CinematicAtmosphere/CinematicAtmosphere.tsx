@@ -77,7 +77,7 @@ export default function CinematicAtmosphere() {
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     // Render loop
-    const render = () => {
+    const render = (time: number) => {
       if (!isVisible) {
         animationFrameId = requestAnimationFrame(render);
         return;
@@ -92,8 +92,8 @@ export default function CinematicAtmosphere() {
           p.x += p.vx;
           p.y += p.vy;
 
-          // Subtle opacity pulsing
-          p.alpha = p.baseAlpha + Math.sin(Date.now() * 0.001 * p.pulseSpeed * 100) * 0.08;
+          // Subtle opacity pulsing using RAF time parameter
+          p.alpha = p.baseAlpha + Math.sin(time * 0.001 * p.pulseSpeed * 100) * 0.08;
 
           // Mouse proximity interaction (gentle radial push)
           const dx = p.x - mouseX;
@@ -114,12 +114,20 @@ export default function CinematicAtmosphere() {
           if (p.y > height) p.y = 0;
         }
 
-        // Draw stardust micro-particle
+        const safeAlpha = Math.max(0.05, Math.min(0.6, p.alpha));
+
+        // Soft outer glow halo for larger particles (GPU fill, 0% CPU shadowBlur cost)
+        if (p.radius > 1) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${safeAlpha * 0.25})`;
+          ctx.fill();
+        }
+
+        // Center solid micro-dot
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(235, 235, 240, ${Math.max(0.05, Math.min(0.6, p.alpha))})`;
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.4)';
-        ctx.shadowBlur = p.radius > 1 ? 4 : 0;
+        ctx.fillStyle = `rgba(235, 235, 240, ${safeAlpha})`;
         ctx.fill();
       }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './PixelGrid.module.css';
@@ -32,36 +32,45 @@ export default function PixelGrid({
   const containerRef = useRef<HTMLDivElement>(null);
   const gridPatternRef = useRef<HTMLDivElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
-  const [pixels, setPixels] = useState<PixelData[]>([]);
-  const [isSpotlightActive, setIsSpotlightActive] = useState(false);
+
+  const pixels = useMemo<PixelData[]>(() => {
+    if (!showParticles) return [];
+    return Array.from({ length: particleCount }).map((_, i) => ({
+      id: i,
+      top: `${12 + ((i * 17) % 76)}%`,
+      left: `${8 + ((i * 23) % 84)}%`,
+      size: i % 3 === 0 ? 3 : 2,
+      duration: 4 + (i % 5),
+      delay: (i % 4) * 0.7,
+    }));
+  }, [showParticles, particleCount]);
 
   useEffect(() => {
-    if (showParticles) {
-      const generated: PixelData[] = Array.from({ length: particleCount }).map((_, i) => ({
-        id: i,
-        top: `${12 + Math.random() * 76}%`,
-        left: `${8 + Math.random() * 84}%`,
-        size: Math.random() > 0.6 ? 3 : 2,
-        duration: 4 + Math.random() * 4,
-        delay: Math.random() * 3,
-      }));
-      setPixels(generated);
-    }
 
     const isTouch = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let cleanupSpotlight = () => {};
+    let cleanupParallax = () => {};
+
     // Mouse movement spotlight follower (if enabled)
-    if (showSpotlight && !isTouch && spotlightRef.current) {
+    if (showSpotlight && !isTouch && spotlightRef.current && containerRef.current) {
       let targetX = -500;
       let targetY = -500;
       let currentX = -500;
       let currentY = -500;
       let rafId: number;
+      let isInside = false;
+
+      let rect = { left: 0, top: 0, right: 0, bottom: 0 };
+      const updateRect = () => {
+        if (!containerRef.current) return;
+        const r = containerRef.current.getBoundingClientRect();
+        rect = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+      };
+      updateRect();
 
       const handleMouseMove = (e: MouseEvent) => {
-        if (!containerRef.current) return;
-        const rect = containerRef.current.getBoundingClientRect();
         if (
           e.clientY >= rect.top &&
           e.clientY <= rect.bottom &&
@@ -70,14 +79,23 @@ export default function PixelGrid({
         ) {
           targetX = e.clientX - rect.left;
           targetY = e.clientY - rect.top;
-          setIsSpotlightActive(true);
+          if (!isInside) {
+            isInside = true;
+            spotlightRef.current?.classList.add(styles.spotlightActive);
+          }
         } else {
-          setIsSpotlightActive(false);
+          if (isInside) {
+            isInside = false;
+            spotlightRef.current?.classList.remove(styles.spotlightActive);
+          }
         }
       };
 
       const handleMouseLeave = () => {
-        setIsSpotlightActive(false);
+        if (isInside) {
+          isInside = false;
+          spotlightRef.current?.classList.remove(styles.spotlightActive);
+        }
       };
 
       const updateSpotlight = () => {
@@ -92,11 +110,15 @@ export default function PixelGrid({
       };
 
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
+      window.addEventListener('scroll', updateRect, { passive: true });
+      window.addEventListener('resize', updateRect, { passive: true });
       document.addEventListener('mouseleave', handleMouseLeave);
       rafId = requestAnimationFrame(updateSpotlight);
 
-      return () => {
+      cleanupSpotlight = () => {
         window.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('scroll', updateRect);
+        window.removeEventListener('resize', updateRect);
         document.removeEventListener('mouseleave', handleMouseLeave);
         cancelAnimationFrame(rafId);
       };
@@ -117,11 +139,16 @@ export default function PixelGrid({
         },
       });
 
-      return () => {
+      cleanupParallax = () => {
         tween.kill();
       };
     }
-  }, [showParticles, particleCount, showSpotlight, variant]);
+
+    return () => {
+      cleanupSpotlight();
+      cleanupParallax();
+    };
+  }, [showSpotlight, variant]);
 
   const patternClass =
     variant === 'subtle'
@@ -146,7 +173,7 @@ export default function PixelGrid({
       {showSpotlight && (
         <div
           ref={spotlightRef}
-          className={`${styles.spotlightGlow} ${isSpotlightActive ? styles.spotlightActive : ''}`}
+          className={styles.spotlightGlow}
         />
       )}
 

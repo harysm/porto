@@ -45,16 +45,24 @@ export default function CelestialOrbit() {
     // Mouse tracking for subtle 3D parallax tilt
     const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
+    let containerRect = { left: 0, top: 0, width: 0, height: 0 };
+
+    const updateContainerRect = () => {
+      if (!container) return;
+      const r = container.getBoundingClientRect();
+      containerRect = { left: r.left, top: r.top, width: r.width, height: r.height };
+    };
+
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = container.getBoundingClientRect();
-      if (rect.height <= 0) return;
-      const normX = (e.clientX - rect.left) / rect.width - 0.5;
-      const normY = (e.clientY - rect.top) / rect.height - 0.5;
+      if (containerRect.height <= 0 || containerRect.width <= 0) return;
+      const normX = (e.clientX - containerRect.left) / containerRect.width - 0.5;
+      const normY = (e.clientY - containerRect.top) / containerRect.height - 0.5;
       mouse.targetX = normX * 28; // Max 28px tilt
       mouse.targetY = normY * 22;
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('scroll', updateContainerRect, { passive: true });
 
     // Orbital ring definitions (responsive scaling)
     let rings: RingConfig[] = [];
@@ -125,10 +133,11 @@ export default function CelestialOrbit() {
     };
 
     const handleResize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rect = container.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
+      containerRect = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -298,6 +307,7 @@ export default function CelestialOrbit() {
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', updateContainerRect);
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
       observer.disconnect();

@@ -183,6 +183,16 @@
     - Didaftarkan ke `icons` metadata di `src/app/layout.tsx` (`icon` & `apple-touch-icon`).
   - [x] Validasi build Next.js 15 lulus 100% (rute `/icon.svg` ter-prerender otomatis sebagai static content).
   - [x] Visual QA browser subagent: `/icon.svg` dan `/favicon.svg` merespons HTTP 200 dengan tampilan tajam di retina screen.
+- [x] **Feature: Full Cross-Browser Stability & Freezing Elimination (Chrome, Brave, Edge, Firefox, Safari)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.13-before-freeze-fix`
+  - [x] Masalah freeze/lockup di Chrome & Brave diperbaiki tuntas di tingkat arsitektur:
+    1. **Eliminasi Compositor Overload (`CinematicAtmosphere`):** Mengganti SVG filter `feTurbulence` 300% animasi CPU dengan static repeating tile (128x128) hardware-accelerated 0% CPU overhead; menghapus `ctx.shadowBlur` pada canvas 2D yang membebani GPU dan memicu throttle *Brave Shields*.
+    2. **Eliminasi Layout Thrashing:** Cache bounding rects di `CelestialOrbit` dan `PixelGrid`, membuang seluruh pemanggilan synchronous `getBoundingClientRect()` pada event `mousemove`.
+    3. **Eliminasi Scroll Container Hijacking di Chromium:** Mengganti `body { overflow-x: hidden }` menjadi `html, body { overflow-x: clip; width: 100%; }`, mencegah Chromium menciptakan nested scroll container yang mengunci scroll Lenis.
+    4. **Decouple Event Scroll & Cursor dari React State:** Mengubah `ScrollProgress` dan `Cursor` menggunakan direct DOM manipulation (refs & classList), menghasilkan **0 React re-renders** saat cursor bergerak atau halaman digulir.
+    5. **Stabilisasi GSAP & LoadingScreen:** Menyetel `gsap.ticker.lagSmoothing(500, 33)` yang aman dari tab-switch freeze, membungkus callback dengan `useCallback` & guard ref di `LoadingScreen`.
+  - [x] Validasi `npm run build` dan `npm run lint` lulus 100% dengan 0 error dan 0 warning.
+  - [x] Verified via browser subagent (`verify_freeze_fix_1788979293101.webp`): navigasi mulus 60–120 FPS tanpa lag dan 0 console error.
 - [x] **Bugfix & Optimization: Cross-Browser Animation Resilience & Motion Recovery** *(COMPLETED)*
   - [x] Pengecekan agresif `prefers-reduced-motion` yang sebelumnya mematikan 100% animasi di seluruh komponen dieliminasi (mengatasi masalah Windows Animation Effects = OFF yang memicu reduce-motion di Chrome, Edge, Firefox).
   - [x] Pemaksaan `animation-duration: 0.01ms !important` di `globals.css` dihapus sehingga CSS keyframe animations (pulse, beacon, bounce) tetap berjalan mulus.

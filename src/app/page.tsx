@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Navigation from '@/components/Navigation/Navigation';
 import LoadingScreen from '@/components/LoadingScreen/LoadingScreen';
 import Cursor from '@/components/Cursor/Cursor';
@@ -20,17 +20,17 @@ import styles from './page.module.css';
 export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const handleLoadingComplete = () => {
+  const handleLoaded = useCallback(() => {
     setIsLoaded(true);
     refreshScrollTriggers();
-  };
+  }, []);
 
   return (
     <>
       <CinematicAtmosphere />
       <Cursor />
       <ScrollProgress />
-      <LoadingScreen onComplete={handleLoadingComplete} />
+      <LoadingScreen onComplete={handleLoaded} />
       <Navigation />
       <main id="main-content" className={styles.main}>
         <Hero isReady={isLoaded} />
