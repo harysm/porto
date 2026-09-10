@@ -15,11 +15,14 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [shouldRender, setShouldRender] = useState(true);
 
   useEffect(() => {
-    // Check if user already loaded in this session or prefers reduced motion
-    const hasLoaded = sessionStorage.getItem('mh_has_loaded');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hasLoaded = false;
+    try {
+      hasLoaded = sessionStorage.getItem('mh_has_loaded') === 'true';
+    } catch {
+      hasLoaded = false;
+    }
 
-    if (hasLoaded || prefersReducedMotion) {
+    if (hasLoaded) {
       setShouldRender(false);
       onComplete();
       return;
@@ -29,7 +32,11 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       const counterObj = { val: 0 };
       const tl = gsap.timeline({
         onComplete: () => {
-          sessionStorage.setItem('mh_has_loaded', 'true');
+          try {
+            sessionStorage.setItem('mh_has_loaded', 'true');
+          } catch {
+            // Safari private mode safe
+          }
           setShouldRender(false);
           onComplete();
         },
@@ -41,7 +48,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         scale: 1,
         duration: 0.6,
         ease: 'power3.out',
-        delay: 0.2,
+        delay: 0.15,
       });
 
       // 2. Counter reveal

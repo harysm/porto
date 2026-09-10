@@ -17,19 +17,6 @@ export default function Skills() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      if (headerRef.current) gsap.set(headerRef.current, { opacity: 1, y: 0 });
-      if (gridRef.current) {
-        gsap.set(gridRef.current.querySelectorAll(`.${styles.skillItem}`), {
-          opacity: 1,
-          y: 0,
-        });
-      }
-      return;
-    }
-
     const ctx = gsap.context(() => {
       const skillItems = gridRef.current?.querySelectorAll(`.${styles.skillItem}`);
 

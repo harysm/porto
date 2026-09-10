@@ -14,17 +14,23 @@ import Experience from '@/sections/Experience/Experience';
 import Statement from '@/sections/Statement/Statement';
 import Contact from '@/sections/Contact/Contact';
 import Footer from '@/sections/Footer/Footer';
+import { refreshScrollTriggers } from '@/lib/smoothScroll';
 import styles from './page.module.css';
 
 export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
+
+  const handleLoadingComplete = () => {
+    setIsLoaded(true);
+    refreshScrollTriggers();
+  };
 
   return (
     <>
       <CinematicAtmosphere />
       <Cursor />
       <ScrollProgress />
-      <LoadingScreen onComplete={() => setIsLoaded(true)} />
+      <LoadingScreen onComplete={handleLoadingComplete} />
       <Navigation />
       <main id="main-content" className={styles.main}>
         <Hero isReady={isLoaded} />

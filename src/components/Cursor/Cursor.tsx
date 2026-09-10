@@ -10,19 +10,32 @@ export default function Cursor() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Only run on desktop pointer devices and when not reduced motion
-    const isTouch = window.matchMedia('(max-width: 1024px), (pointer: coarse)').matches;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (isTouch || prefersReducedMotion) return;
+    // Support desktop pointer devices; adapt gracefully if user touches screen
+    const isMobileViewport = window.innerWidth <= 768;
+    if (isMobileViewport) return;
 
     let targetX = -100;
     let targetY = -100;
     let currentX = -100;
     let currentY = -100;
     let rafId: number;
+    let isDesktopMouseActive = false;
+
+    const activateCustomCursor = () => {
+      if (!isDesktopMouseActive) {
+        isDesktopMouseActive = true;
+        document.documentElement.classList.add('customCursorActive');
+      }
+    };
+
+    const deactivateCustomCursor = () => {
+      isDesktopMouseActive = false;
+      document.documentElement.classList.remove('customCursorActive');
+      setIsVisible(false);
+    };
 
     const handleMouseMove = (e: MouseEvent) => {
+      activateCustomCursor();
       targetX = e.clientX;
       targetY = e.clientY;
       setIsVisible(true);
@@ -53,6 +66,10 @@ export default function Cursor() {
       setCursorType('default');
     };
 
+    const handleTouchStart = () => {
+      deactivateCustomCursor();
+    };
+
     const handleMouseLeave = () => {
       setIsVisible(false);
     };
@@ -74,14 +91,17 @@ export default function Cursor() {
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
     rafId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchstart', handleTouchStart);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
+      document.documentElement.classList.remove('customCursorActive');
       cancelAnimationFrame(rafId);
     };
   }, []);

@@ -19,19 +19,6 @@ export default function SelectedWork() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      if (dividerRef.current) gsap.set(dividerRef.current, { scaleX: 1 });
-      if (mobileStackRef.current) {
-        gsap.set(mobileStackRef.current.querySelectorAll(`.${styles.mobileProjectCard}`), {
-          opacity: 1,
-          y: 0,
-        });
-      }
-      return;
-    }
-
     const mm = gsap.matchMedia();
 
     // 1. Header Divider Reveal (Common)

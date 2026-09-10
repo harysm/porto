@@ -21,18 +21,6 @@ export default function Contact() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      if (line1Ref.current) gsap.set(line1Ref.current, { opacity: 1, y: 0 });
-      if (line2Ref.current) gsap.set(line2Ref.current, { opacity: 1, y: 0 });
-      if (subTextRef.current) gsap.set(subTextRef.current, { opacity: 1, y: 0 });
-      if (rightColRef.current) {
-        gsap.set(rightColRef.current.children, { opacity: 1, y: 0 });
-      }
-      return;
-    }
-
     const ctx = gsap.context(() => {
       const rightChildren = rightColRef.current?.children;
 

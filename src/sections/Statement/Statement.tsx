@@ -16,19 +16,6 @@ export default function Statement() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      gsap.set(textRef.current, { scale: 1, opacity: 1 });
-      if (textRef.current) {
-        gsap.set(textRef.current.querySelectorAll(`.${styles.word}`), {
-          color: '#FFFFFF',
-          y: 0,
-        });
-      }
-      return;
-    }
-
     const ctx = gsap.context(() => {
       // 1. Scrub-driven scaling on statement container
       gsap.fromTo(

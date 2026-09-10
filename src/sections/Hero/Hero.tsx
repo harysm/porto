@@ -26,29 +26,12 @@ export default function Hero({ isReady }: HeroProps) {
   useEffect(() => {
     if (!isReady || !sectionRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      if (labelRef.current) gsap.set(labelRef.current, { opacity: 1, y: 0 });
-      if (headlineRef.current) {
-        gsap.set(headlineRef.current.querySelectorAll(`.${styles.headlineLine}`), {
-          opacity: 1,
-          y: 0,
-        });
-      }
-      if (subTextRef.current) gsap.set(subTextRef.current, { opacity: 1, y: 0 });
-      if (verticalLineRef.current) gsap.set(verticalLineRef.current, { scaleY: 1 });
-      if (yearTextRef.current) gsap.set(yearTextRef.current, { opacity: 1 });
-      if (scrollIndicatorRef.current) gsap.set(scrollIndicatorRef.current, { opacity: 1 });
-      return;
-    }
-
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       const headlineLines = headlineRef.current?.querySelectorAll(`.${styles.headlineLine}`);
 
-      // 1. Entrance Timeline
+      // 1. Entrance Choreography
       const tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
         onComplete: () => {
@@ -59,25 +42,25 @@ export default function Hero({ isReady }: HeroProps) {
       tl.to(labelRef.current, {
         opacity: 1,
         y: 0,
-        duration: 0.6,
+        duration: 0.7,
       })
         .to(
           headlineLines || [],
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
+            duration: 0.85,
             stagger: 0.12,
             ease: 'expo.out',
           },
-          '-=0.4'
+          '-=0.45'
         )
         .to(
           subTextRef.current,
           {
             opacity: 1,
             y: 0,
-            duration: 0.6,
+            duration: 0.65,
           },
           '-=0.4'
         )
@@ -85,10 +68,10 @@ export default function Hero({ isReady }: HeroProps) {
           verticalLineRef.current,
           {
             scaleY: 1,
-            duration: 1.0,
+            duration: 0.9,
             ease: 'expo.out',
           },
-          '-=0.8'
+          '-=0.7'
         )
         .to(
           yearTextRef.current,
@@ -107,29 +90,32 @@ export default function Hero({ isReady }: HeroProps) {
           '-=0.4'
         );
 
-      // 2. Scroll-driven Transform
+      // 2. Scroll-driven Transform (scrubbed with immediateRender: false to avoid pre-entrance conflict)
       const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
           end: 'bottom top',
           scrub: true,
+          invalidateOnRefresh: true,
         },
       });
 
       scrollTl
         .to(headlineRef.current, {
           y: -120,
-          scale: 0.85,
+          scale: 0.88,
           opacity: 0,
           ease: 'none',
+          immediateRender: false,
         })
         .to(
           labelRef.current,
           {
-            y: -60,
+            y: -50,
             opacity: 0,
             ease: 'none',
+            immediateRender: false,
           },
           0
         )
@@ -138,6 +124,7 @@ export default function Hero({ isReady }: HeroProps) {
           {
             opacity: 0,
             ease: 'none',
+            immediateRender: false,
           },
           0
         )
@@ -147,6 +134,7 @@ export default function Hero({ isReady }: HeroProps) {
             scaleY: 0.3,
             opacity: 0.2,
             ease: 'none',
+            immediateRender: false,
           },
           0
         )
@@ -155,6 +143,7 @@ export default function Hero({ isReady }: HeroProps) {
           {
             opacity: 0,
             ease: 'none',
+            immediateRender: false,
           },
           0
         )
@@ -164,6 +153,7 @@ export default function Hero({ isReady }: HeroProps) {
             y: 80,
             opacity: 0.2,
             ease: 'none',
+            immediateRender: false,
           },
           0
         );

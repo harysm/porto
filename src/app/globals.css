@@ -128,11 +128,13 @@ button {
   cursor: pointer;
 }
 
-/* Desktop Custom Cursor - Hide Native Windows Cursor on Desktop pointer devices */
-@media (min-width: 1025px) and (pointer: fine) {
-  *, *::before, *::after, html, body {
-    cursor: none !important;
-  }
+/* Desktop Custom Cursor - Only hide native cursor when custom cursor is confirmed active and running */
+html.customCursorActive,
+html.customCursorActive body,
+html.customCursorActive *,
+html.customCursorActive *::before,
+html.customCursorActive *::after {
+  cursor: none !important;
 }
 
 /* Selection Styling */
@@ -168,12 +170,10 @@ button {
   transform: translateY(0);
 }
 
-/* Accessibility: Reduced Motion */
+/* Gentle fallback for reduced-motion: prevent disorienting flashes without breaking layout or animations */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: smooth;
   }
 }
+

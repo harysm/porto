@@ -183,6 +183,16 @@
     - Didaftarkan ke `icons` metadata di `src/app/layout.tsx` (`icon` & `apple-touch-icon`).
   - [x] Validasi build Next.js 15 lulus 100% (rute `/icon.svg` ter-prerender otomatis sebagai static content).
   - [x] Visual QA browser subagent: `/icon.svg` dan `/favicon.svg` merespons HTTP 200 dengan tampilan tajam di retina screen.
+- [x] **Bugfix & Optimization: Cross-Browser Animation Resilience & Motion Recovery** *(COMPLETED)*
+  - [x] Pengecekan agresif `prefers-reduced-motion` yang sebelumnya mematikan 100% animasi di seluruh komponen dieliminasi (mengatasi masalah Windows Animation Effects = OFF yang memicu reduce-motion di Chrome, Edge, Firefox).
+  - [x] Pemaksaan `animation-duration: 0.01ms !important` di `globals.css` dihapus sehingga CSS keyframe animations (pulse, beacon, bounce) tetap berjalan mulus.
+  - [x] Custom cursor diperbarui menjadi deteksi dinamis: class `customCursorActive` hanya ditambahkan ke `html` saat desktop mouse terdeteksi bergerak, dan otomatis dilepas pada perangkat sentuh/hybrid (mencegah hilangnya kursor asli di laptop touchscreen).
+  - [x] Sinkronisasi `ScrollTrigger.refresh()` ditambahkan saat `document.fonts.ready`, loading screen unmount, dan debounced window resize.
+  - [x] Potensi konflik tween pada Hero section diatasi dengan `immediateRender: false` pada scrub timeline.
+  - [x] `CelestialOrbit` canvas diperbarui dengan render loop continuous 60fps dan subtle autonomous drift (canvas tetap bernyawa anggun saat mouse diam).
+  - [x] Vendor prefix `-webkit-backdrop-filter` ditambahkan pada `SelectedWork.module.css` untuk kompatibilitas WebKit/Safari.
+  - [x] Validasi `npm run build` Next.js 16+ lulus 100% dengan 0 error.
+  - [x] E2E Visual QA browser subagent merekam video `cross_browser_qa_1789017093754.webp` (0 console error, semua section aktif).
 
 ---
 

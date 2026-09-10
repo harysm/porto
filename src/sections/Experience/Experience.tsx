@@ -16,17 +16,6 @@ export default function Experience() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      gsap.set(lineRef.current, { scaleY: 1 });
-      const cards = trackRef.current.querySelectorAll(`.${styles.card}`);
-      const dots = trackRef.current.querySelectorAll(`.${styles.connectorDot}`);
-      gsap.set(cards, { opacity: 1, x: 0 });
-      gsap.set(dots, { scale: 1 });
-      return;
-    }
-
     const ctx = gsap.context(() => {
       // 1. Center Timeline Line Growth
       gsap.fromTo(

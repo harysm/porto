@@ -18,24 +18,6 @@ export default function About() {
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      if (labelRef.current) gsap.set(labelRef.current, { opacity: 1, x: 0 });
-      if (lineRef.current) gsap.set(lineRef.current, { scaleY: 1 });
-      if (imageCardRef.current) gsap.set(imageCardRef.current, { opacity: 1, y: 0 });
-      if (headlineRef.current) gsap.set(headlineRef.current, { opacity: 1, y: 0 });
-      if (p1Ref.current) gsap.set(p1Ref.current, { opacity: 1, y: 0 });
-      if (p2Ref.current) gsap.set(p2Ref.current, { opacity: 1, y: 0 });
-      if (metaGridRef.current) {
-        gsap.set(metaGridRef.current.querySelectorAll(`.${styles.metaItem}`), {
-          opacity: 1,
-          y: 0,
-        });
-      }
-      return;
-    }
-
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {

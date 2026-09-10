@@ -181,10 +181,14 @@ export default function CelestialOrbit() {
       const baseCenterX = isMobile ? width * 0.5 : width * 0.62;
       const baseCenterY = isMobile ? height * 0.42 : height * 0.48;
 
-      const cx = baseCenterX + mouse.x;
-      const cy = baseCenterY + mouse.y;
-
       tick += 1;
+
+      // Subtle autonomous floating drift so the cosmic canvas feels alive even when mouse is static
+      const autoDriftX = Math.sin(tick * 0.012) * 12;
+      const autoDriftY = Math.cos(tick * 0.009) * 8;
+
+      const cx = baseCenterX + mouse.x + autoDriftX;
+      const cy = baseCenterY + mouse.y + autoDriftY;
 
       // 1. Draw Central Subtle Core Glow
       const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 80);
@@ -225,19 +229,18 @@ export default function CelestialOrbit() {
         const ring = rings[sat.ringIndex];
         if (!ring) return;
 
-        if (!prefersReducedMotion) {
-          sat.theta += sat.speed;
-        }
+        // Continually advance satellite along orbit
+        sat.theta += sat.speed;
 
         const dynamicRotation = ring.rotation + (mouse.x * 0.0008 * (sat.ringIndex % 2 === 0 ? 1 : -1));
         const pos = getEllipsePoint(cx, cy, ring.rx, ring.ry, dynamicRotation, sat.theta);
 
         // Pulsing glow factor
         const pulse = Math.sin(tick * sat.pulseSpeed + sat.pulsePhase);
-        const currentAlpha = Math.max(0.1, sat.baseAlpha + pulse * 0.25);
+        const currentAlpha = Math.max(0.12, sat.baseAlpha + pulse * 0.25);
 
         // Draw faint trailing arc if defined
-        if (sat.trailLength && !prefersReducedMotion) {
+        if (sat.trailLength) {
           ctx.save();
           ctx.beginPath();
           const trailSteps = 6;
@@ -279,9 +282,7 @@ export default function CelestialOrbit() {
         ctx.fill();
       });
 
-      if (!prefersReducedMotion) {
-        animationFrameId = requestAnimationFrame(render);
-      }
+      animationFrameId = requestAnimationFrame(render);
     };
 
     // Pause when offscreen via IntersectionObserver
@@ -293,11 +294,7 @@ export default function CelestialOrbit() {
     );
     observer.observe(container);
 
-    if (prefersReducedMotion) {
-      render();
-    } else {
-      animationFrameId = requestAnimationFrame(render);
-    }
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);

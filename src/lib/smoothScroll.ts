@@ -11,52 +11,66 @@ let lenisInstance: Lenis | null = null;
 export function initSmoothScroll(): () => void {
   if (typeof window === 'undefined') return () => {};
 
-  // Check prefers-reduced-motion
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
+  try {
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
+
+    lenisInstance = lenis;
+
+    // Synchronize Lenis scroll events with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+
+    // Use GSAP's ticker to drive Lenis's requestAnimationFrame
+    const tickerCallback = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(tickerCallback);
+    gsap.ticker.lagSmoothing(0);
+
+    // Synchronize ScrollTrigger when custom web fonts finish rendering (fixes Firefox & Safari offset shift)
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(() => {
+        ScrollTrigger.refresh();
+      });
+    }
+
+    // Debounced window resize handler to keep ScrollTrigger positions accurate
+    let resizeTimeout: ReturnType<typeof setTimeout>;
+    const handleResize = () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      clearTimeout(resizeTimeout);
+      gsap.ticker.remove(tickerCallback);
+      lenis.destroy();
+      lenisInstance = null;
+    };
+  } catch (err) {
+    console.warn('[SmoothScroll] Native fallback activated:', err);
     return () => {};
   }
+}
 
-  const lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    orientation: 'vertical',
-    gestureOrientation: 'vertical',
-    smoothWheel: true,
-    touchMultiplier: 2,
-  });
-
-  lenisInstance = lenis;
-
-  // Synchronize Lenis scroll events with GSAP ScrollTrigger
-  lenis.on('scroll', ScrollTrigger.update);
-
-  // Use GSAP's ticker to drive Lenis's requestAnimationFrame
-  const tickerCallback = (time: number) => {
-    lenis.raf(time * 1000);
-  };
-
-  gsap.ticker.add(tickerCallback);
-  gsap.ticker.lagSmoothing(0);
-
-  // Debounced window resize handler to keep ScrollTrigger positions accurate
-  let resizeTimeout: ReturnType<typeof setTimeout>;
-  const handleResize = () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
+export function refreshScrollTriggers() {
+  if (typeof window !== 'undefined') {
+    requestAnimationFrame(() => {
       ScrollTrigger.refresh();
-    }, 200);
-  };
-
-  window.addEventListener('resize', handleResize);
-
-  return () => {
-    window.removeEventListener('resize', handleResize);
-    clearTimeout(resizeTimeout);
-    gsap.ticker.remove(tickerCallback);
-    lenis.destroy();
-    lenisInstance = null;
-  };
+    });
+  }
 }
 
 export function getLenis(): Lenis | null {
