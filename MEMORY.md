@@ -218,11 +218,22 @@
   - [x] Validasi `npm run build` Next.js 16+ Turbopack lulus 100% dengan 0 TypeScript/bundler error.
   - [x] Visual QA browser subagent merekam video `rotating_text_qa_1789447089858.webp`: siklus rotasi 4 kata berjalan mulus 60fps dengan 0 console error.
 
+- [x] **Feature: Web3Forms Background Email Delivery Integration (Opsi A)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.14-before-web3forms-integration`
+  - [x] Next.js Route Handler dibuat di `src/app/api/contact/route.ts` dengan validasi input, botcheck honeypot spam filter, dan server-side secret management.
+  - [x] `ContactModal.tsx` dan `ContactModal.module.css` diperbarui:
+    - Eliminasi protokol `mailto:` desktop, digantikan dengan background `fetch('/api/contact')`.
+    - State status lengkap: `idle`, `submitting` (dengan rotating spinner & disabled inputs), `success` (kartu dark editorial dengan ikon checkmark menyala `✓ MESSAGE DELIVERED`), dan `error` (inline alert banner).
+    - Tombol `COPY EMAIL` tetap dipertahankan sebagai fallback instan.
+  - [x] File `.env.example` dan `.env.local` disiapkan untuk konfigurasi `WEB3FORMS_ACCESS_KEY`.
+  - [x] Validasi `npm run build` Next.js 16+ Turbopack lulus 100% dengan endpoint `ƒ /api/contact` dynamic route terdaftar.
+  - [x] Visual QA browser subagent merekam form submit dan alert verifikasi di `contact_form_qa_1789449152730.webp`.
+
 ---
 
 ## 4. Technical Debt & Known Limitations
 - Initial setup running. Dummy data used for projects, to be replaced by user later.
-- Form saat ini menggunakan protokol `mailto:` langsung ke `haryswork06@gmail.com`. Dapat di-upgrade ke headless email API (Web3Forms/Formspree/Resend) untuk pengiriman background tanpa membuka email client.
+- Web3Forms backend route handler aktif dan siap menerima pesan segera setelah user menempelkan access key gratis dari web3forms.com ke `.env.local`.
 
 
 
