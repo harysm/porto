@@ -23,11 +23,6 @@ export default function RotatingText({
   useEffect(() => {
     if (!words || words.length === 0 || !containerRef.current) return;
 
-    // Accessibility check
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
     // 1. Initial State Setup
     wordRefs.current.forEach((el, index) => {
       if (!el) return;
@@ -55,7 +50,7 @@ export default function RotatingText({
       });
     }
 
-    if (prefersReducedMotion || words.length <= 1) {
+    if (words.length <= 1) {
       return;
     }
 
