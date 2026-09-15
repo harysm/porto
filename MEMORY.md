@@ -213,7 +213,7 @@
     - Dwell interval ~3 detik per kata dengan delay inisial setelah Hero entrance choreography selesai.
     - Zero CLS (Cumulative Layout Shift): Lebar container diinterpolasi bersamaan dengan transisi teks secara presisi menggunakan GSAP, menjaga em-dash (`—`) dan nama tetap stabil.
     - Auto-pause & resume via Page Visibility API (`document.hidden`) untuk menghemat CPU/GPU saat tab background.
-    - Full compliance dengan `prefers-reduced-motion` dan dynamic font measurement via `document.fonts.ready`.
+    - Full compliance dengan dynamic font measurement via `document.fonts.ready` (serta eliminasi pemblokiran `prefers-reduced-motion` untuk kompatibilitas Windows OS Animation = OFF).
   - [x] Diintegrasikan ke Hero eyebrow di `src/sections/Hero/Hero.tsx`.
   - [x] Validasi `npm run build` Next.js 16+ Turbopack lulus 100% dengan 0 TypeScript/bundler error.
   - [x] Visual QA browser subagent merekam video `rotating_text_qa_1789447089858.webp`: siklus rotasi 4 kata berjalan mulus 60fps dengan 0 console error.
