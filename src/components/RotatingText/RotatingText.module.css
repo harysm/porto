@@ -1,0 +1,22 @@
+.container {
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  vertical-align: middle;
+  align-items: center;
+  height: 1.4em;
+  line-height: 1.4em;
+  will-change: width;
+}
+
+.word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  pointer-events: none;
+}

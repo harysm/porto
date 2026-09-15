@@ -7,7 +7,15 @@ import { scrollTo } from '@/lib/smoothScroll';
 import MagneticButton from '@/components/MagneticButton/MagneticButton';
 import PixelGrid from '@/components/PixelGrid/PixelGrid';
 import CelestialOrbit from '@/components/CelestialOrbit/CelestialOrbit';
+import RotatingText from '@/components/RotatingText/RotatingText';
 import styles from './Hero.module.css';
+
+const HERO_ROLES = [
+  'FRONTEND DEVELOPER',
+  'CREATIVE CODER',
+  'UI/UX CRAFTSMAN',
+  'DIGITAL DESIGNER',
+];
 
 interface HeroProps {
   isReady: boolean;
@@ -173,7 +181,7 @@ export default function Hero({ isReady }: HeroProps) {
           <p ref={labelRef} className={styles.label}>
             <span className={styles.labelName}>M Harys Rusty Wibawa</span>
             <span className={styles.labelSeparator}>—</span>
-            <span className={styles.labelRole}>Frontend Developer</span>
+            <RotatingText words={HERO_ROLES} className={styles.labelRole} />
           </p>
 
           <h1 ref={headlineRef} className={styles.headline}>

@@ -204,11 +204,26 @@
   - [x] Validasi `npm run build` Next.js 16+ lulus 100% dengan 0 error.
   - [x] E2E Visual QA browser subagent merekam video `cross_browser_qa_1789017093754.webp` (0 console error, semua section aktif).
 
+- [x] **Feature: Hero Eyebrow GSAP Rotating Text (Opsi B: Editorial Smooth Slide)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.9-before-rotating-text` (pada commit tag checkpoint)
+  - [x] Komponen mandiri `RotatingText` (`src/components/RotatingText/`) dibuat dengan arsitektur GSAP native & CSS Modules (zero Framer Motion, zero Tailwind).
+  - [x] Fitur teknis:
+    - Roster 4 peran profesional: `FRONTEND DEVELOPER`, `CREATIVE CODER`, `UI/UX CRAFTSMAN`, `DIGITAL DESIGNER`.
+    - Transisi vertikal masking halus (*editorial slide roll*): kata lama meluncur ke atas (`yPercent: -100%`) dan memudar, kata baru naik dari bawah (`yPercent: 100% -> 0%`) dengan kurva `expo.out` (0.65 detik).
+    - Dwell interval ~3 detik per kata dengan delay inisial setelah Hero entrance choreography selesai.
+    - Zero CLS (Cumulative Layout Shift): Lebar container diinterpolasi bersamaan dengan transisi teks secara presisi menggunakan GSAP, menjaga em-dash (`—`) dan nama tetap stabil.
+    - Auto-pause & resume via Page Visibility API (`document.hidden`) untuk menghemat CPU/GPU saat tab background.
+    - Full compliance dengan `prefers-reduced-motion` dan dynamic font measurement via `document.fonts.ready`.
+  - [x] Diintegrasikan ke Hero eyebrow di `src/sections/Hero/Hero.tsx`.
+  - [x] Validasi `npm run build` Next.js 16+ Turbopack lulus 100% dengan 0 TypeScript/bundler error.
+  - [x] Visual QA browser subagent merekam video `rotating_text_qa_1789447089858.webp`: siklus rotasi 4 kata berjalan mulus 60fps dengan 0 console error.
+
 ---
 
 ## 4. Technical Debt & Known Limitations
 - Initial setup running. Dummy data used for projects, to be replaced by user later.
 - Form saat ini menggunakan protokol `mailto:` langsung ke `haryswork06@gmail.com`. Dapat di-upgrade ke headless email API (Web3Forms/Formspree/Resend) untuk pengiriman background tanpa membuka email client.
+
 
 
 
