@@ -227,7 +227,10 @@
     - Tombol `COPY EMAIL` tetap dipertahankan sebagai fallback instan.
   - [x] File `.env.example` dan `.env.local` disiapkan untuk konfigurasi `WEB3FORMS_ACCESS_KEY`.
   - [x] Validasi `npm run build` Next.js 16+ Turbopack lulus 100% dengan endpoint `ƒ /api/contact` dynamic route terdaftar.
-  - [x] Visual QA browser subagent merekam form submit dan alert verifikasi di `contact_form_qa_1789449152730.webp`.
+- [x] **Polish: Hero Profession Text Blur Artifact Elimination** *(COMPLETED)*
+  - [x] Efek "background blur" yang terlihat di belakang teks profesi diidentifikasi: disebabkan oleh `text-shadow: 0 0 24px rgba(255, 255, 255, 0.4)` pada `.labelRole` yang terpotong oleh `overflow: hidden` pada container `RotatingText`, membentuk siluet kotak blur.
+  - [x] Nilai `text-shadow` diperbarui menjadi shadow drop tajam presisi (`0 2px 8px rgba(0, 0, 0, 0.9)`), mengeliminasi siluet kotak dan membuat seluruh teks eyebrow tajam 100% (*crystal clear*).
+  - [x] Visual QA browser subagent merekam hasil bersih di `hero_eyebrow_text_1789450203681.png`.
 
 ---
 
