@@ -81,6 +81,8 @@
   transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
   cursor: pointer;
   user-select: none;
+  text-decoration: none;
+  color: inherit;
 }
 
 .projectCard:hover {
@@ -106,8 +108,34 @@
   transition: transform 0.6s var(--ease-out);
 }
 
-.projectCard:hover .visualBg {
+.projectImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s var(--ease-out), filter 0.4s ease;
+  filter: brightness(0.88) contrast(1.05);
+}
+
+.projectCard:hover .visualBg,
+.projectCard:hover .projectImage,
+.mobileProjectCard:hover .projectImage {
   transform: scale(1.04);
+  filter: brightness(0.98) contrast(1.08);
+}
+
+.visualOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 5, 0.2) 0%,
+    rgba(5, 5, 5, 0.05) 45%,
+    rgba(5, 5, 5, 0.8) 100%
+  );
+  pointer-events: none;
 }
 
 .cardNumber {
@@ -118,9 +146,10 @@
   font-size: var(--fs-hero);
   font-weight: 800;
   color: #ffffff;
-  opacity: 0.05;
+  opacity: 0.15;
   line-height: 1;
   pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
 .visualOverlayDetails {
@@ -135,7 +164,7 @@
   font-family: var(--font-body);
   font-size: var(--fs-label);
   padding: 4px 10px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
@@ -185,9 +214,13 @@
 .cardCategory {
   font-family: var(--font-body);
   font-size: var(--fs-label);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--text-ghost);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .cardYear {
@@ -202,8 +235,9 @@
   transition: transform 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
 
-.projectCard:hover .arrowIcon {
-  transform: translateX(8px);
+.projectCard:hover .arrowIcon,
+.mobileProjectCard:hover .arrowIcon {
+  transform: translateX(6px) translateY(-2px);
   color: var(--text-primary);
 }
 
@@ -254,5 +288,7 @@
     flex-direction: column;
     opacity: 0;
     transform: translateY(40px);
+    text-decoration: none;
+    color: inherit;
   }
 }

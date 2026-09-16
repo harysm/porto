@@ -5,39 +5,39 @@ export interface Project {
   year: string;
   description: string;
   color: string;
+  link?: string;
+  image?: string;
 }
 
 export const projects: Project[] = [
   {
     id: "01",
-    title: "Nasi Gerilya",
-    category: "Brand / Web Design",
-    year: "2025",
-    description: "Brand identity and web platform for an Indonesian street food chain.",
-    color: "#1a1a2e"
+    title: "Volisify",
+    category: "Agency / Founder & Dev",
+    year: "2024",
+    description: "Creative technology studio & digital agency founded and engineered to build high-impact web systems and bespoke software.",
+    color: "#0a192f",
+    link: "https://volisify.com",
+    image: "/projects/volisify.png"
   },
   {
     id: "02",
-    title: "Lumina Dashboard",
-    category: "UI/UX / Frontend",
+    title: "Skiller Indonesia",
+    category: "Web App / Marketplace",
     year: "2025",
-    description: "Real-time analytics dashboard with dark theme and data visualization.",
-    color: "#1a2e1a"
+    description: "Digital vocational services marketplace & talent ecosystem connecting skilled SMK champions with real industry clients.",
+    color: "#0d2038",
+    link: "https://skiller-and.vercel.app/",
+    image: "/projects/skiller.png"
   },
   {
     id: "03",
-    title: "Wanderlust",
-    category: "Web App / Frontend",
-    year: "2024",
-    description: "Travel planning app with interactive maps and itinerary builder.",
-    color: "#2e1a1a"
-  },
-  {
-    id: "04",
-    title: "Soundscape",
-    category: "Creative / Web",
-    year: "2024",
-    description: "Immersive audio-visual web experience for a music label.",
-    color: "#1a1a1a"
+    title: "Four.a Coffee",
+    category: "Brand / Web Experience",
+    year: "2025",
+    description: "Interactive digital storefront & coffee roastery showcase with curated online menu and seamless customer experience.",
+    color: "#2a1810",
+    link: "https://harysm.github.io/Four.a/",
+    image: "/projects/four-a.png"
   }
 ];

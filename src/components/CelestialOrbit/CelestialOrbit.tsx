@@ -34,8 +34,6 @@ export default function CelestialOrbit() {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     let animationFrameId: number;
     let isVisible = true;
     let width = 0;

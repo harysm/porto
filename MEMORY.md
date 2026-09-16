@@ -232,11 +232,33 @@
   - [x] Nilai `text-shadow` diperbarui menjadi shadow drop tajam presisi (`0 2px 8px rgba(0, 0, 0, 0.9)`), mengeliminasi siluet kotak dan membuat seluruh teks eyebrow tajam 100% (*crystal clear*).
   - [x] Visual QA browser subagent merekam hasil bersih di `hero_eyebrow_text_1789450203681.png`.
 
+- [x] **Feature: Authentic Projects & Real Screenshot Previews (Volisify, Skiller & Four.a)** *(COMPLETED)*
+  - [x] Checkpoint rollback tag dibuat: `v1.14-before-portfolio-update`
+  - [x] Data `src/data/projects.ts` diperbarui: seluruh dummy project digantikan dengan 3 karya otentik buatan Harys:
+    1. **Volisify** (`https://volisify.com`): Creative technology studio & digital agency yang didirikan & dibangun oleh Harys (Founder & Lead Developer).
+    2. **Skiller Indonesia** (`https://skiller-and.vercel.app/`): Platform marketplace jasa vokasi digital & talenta siswa/alumni SMK juara.
+    3. **Four.a Coffee** (`https://harysm.github.io/Four.a/`): Digital storefront & coffee roastery showcase dengan online menu interaktif.
+  - [x] Screenshot nyata resolusi tinggi diambil langsung dari situs web live masing-masing dan disimpan di `public/projects/`:
+    - `public/projects/volisify.png` (tampilan landing page gelap sinematik Volisify)
+    - `public/projects/skiller.png` (tampilan simulasi aplikasi marketplace talenta SMK)
+    - `public/projects/four-a.png` (tampilan coffee cup, visual roastery, dan digital menu Four.a)
+  - [x] Komponen `SelectedWork.tsx` di-upgrade menggunakan `next/image` (`fill`, `sizes`, `priority` pada LCP card 01) dengan visual gradient overlay cinematic dan efek hover smooth zoom (`scale: 1.04`).
+  - [x] Tulisan tag `LIVE SITE` / `LIVE APP` dihapus total sesuai permintaan user agar kartu tampil bersih dan elegan (*anti-clutter*).
+  - [x] Kartu tetap interaktif sebagai link eksternal (`target="_blank"`), lengkap dengan ikon panah keluar (`↗`) dan hover kursor custom morphing "VIEW".
+  - [x] Validasi `npm run lint` lulus 100% (0 error, 0 warning) dan `npm run build` lulus 100% (Next.js 16+ Turbopack).
+- [x] **Bugfix: Selected Work Gallery Card 03 (Four.a) Centering & Scroll Dwell Hold** *(COMPLETED)*
+  - [x] Masalah kartu ke-3 terpotong/hilang diperbaiki secara tuntas:
+    1. **Dynamic Center Calculation:** Menghitung jarak geser track secara matematis agar kartu ke-3 berhenti tepat di tengah layar (`centerOffset = (window.innerWidth - lastCard.offsetWidth) / 2`). Diuji di browser headless: kartu ke-3 berada tepat di center `759px` dari layar `1518px` dengan margin simetris di kiri dan kanan.
+    2. **Scroll Dwell Hold Buffer:** Menambahkan fase dwell runway (~60vh / ~400-600px scroll vertical) di mana track tetap terkunci diam di posisi tengah saat user terus scroll. Pengunjung dapat menikmati tampilan kartu Four.a Coffee secara penuh sebelum halaman ter-unpin ke section bawah (Skills).
+    3. **Card Focus Trigger Normalization:** Menyetel `end: 'left 45%'` sehingga kartu ke-3 sudah mencapai 100% opacity dan scale 1 sebelum memasuki center stage.
+  - [x] Validasi `npm run lint` (0 error, 0 warning) dan `npm run build` lulus 100%. Screenshot verifikasi tersimpan di `card3_exact_center.png`.
+
 ---
 
 ## 4. Technical Debt & Known Limitations
-- Initial setup running. Dummy data used for projects, to be replaced by user later.
+- Data project telah diperbarui 100% menggunakan karya otentik Harys (`Skiller Indonesia` & `Four.a Coffee`) dengan gambar preview resolusi tinggi. Dummy project telah dibersihkan total.
 - Web3Forms backend route handler aktif dan siap menerima pesan segera setelah user menempelkan access key gratis dari web3forms.com ke `.env.local`.
+
 
 
 

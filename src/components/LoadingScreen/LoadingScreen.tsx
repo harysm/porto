@@ -32,8 +32,10 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       if (containerRef.current) {
         containerRef.current.style.display = 'none';
       }
-      setShouldRender(false);
-      notifyComplete();
+      queueMicrotask(() => {
+        setShouldRender(false);
+        notifyComplete();
+      });
       return;
     }
 
